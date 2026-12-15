@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="2026 南二段六天五夜：向陽進、東埔出，五座山屋。時間以參考行程為主，每天的看點與水源、時間閘門。">
+<meta property="og:title" content="走一趟南二段的陽光｜2026/12/6–12/11">
+<title>2027 能高安東軍手冊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 沿用新康橫斷手冊的版面：sticky 日期軸＋總覽／一天一頁／行前三種視圖 */
+:root{
+  --bg:#F5F8F6; --card:#FFFFFF; --ink:#22323B; --muted:#5E6F78; --line:#DDE5E2;
+  --moss:#3E7D5A; --sun:#E09A2E; --alert:#C85A3C; --mist:#EAF3F7;
+  --friend:#FFF7E2; --verify:#EEF5FA; --verifyline:#6C9CC0; --stay:#F1F7F1; --onchip:#FFFFFF; --bar:rgba(245,248,246,.94);
+  --paper:#FFFDF7; --skyband:#E3F1F9; --sunband:#FFF3D6;
+  --hand:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;
+  --serif:"LXGW WenKai TC","Noto Serif TC","Songti TC",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131B21; --card:#1B252D; --ink:#E8EFF2; --muted:#A3B3BB; --line:#2D3B44; --moss:#7CBF97; --sun:#F2BC5E; --alert:#EB8E6E; --mist:#22313B;
+  --friend:#2C2618; --verify:#1B2833; --verifyline:#8DB8D8; --stay:#1D2A24; --onchip:#FFFFFF; --bar:rgba(19,27,33,.94); --paper:#F4EFE3; --skyband:#1B2A35; --sunband:#2A2418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131B21; --card:#1B252D; --ink:#E8EFF2; --muted:#A3B3BB; --line:#2D3B44; --moss:#7CBF97; --sun:#F2BC5E; --alert:#EB8E6E; --mist:#22313B;
+  --friend:#2C2618; --verify:#1B2833; --verifyline:#8DB8D8; --stay:#1D2A24; --onchip:#FFFFFF; --bar:rgba(19,27,33,.94); --paper:#F4EFE3; --skyband:#1B2A35; --sunband:#2A2418; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bar)}
+button{font:inherit;color:inherit}
+a{color:var(--moss);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--serif);font-weight:900;font-size:1.05rem;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap}
+.brand i{display:inline-block;width:10px;height:10px;background:var(--sun);transform:rotate(45deg);margin-right:8px}
+.views{display:flex;gap:4px}
+.views button{border:0;background:none;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap}
+.views button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.tl{max-width:1240px;margin:0 auto;display:flex;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.tl::-webkit-scrollbar{display:none}
+.node{flex:1 0 110px;min-width:110px;border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:10px;text-align:left;color:var(--muted)}
+.node b{display:block;font-size:.85rem;color:var(--ink);line-height:1.2}
+.node small{display:block;font-size:.74rem;line-height:1.25}
+.node[aria-current="true"]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.chip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--moss);color:var(--onchip);font-family:var(--serif);font-weight:900;font-size:.78rem;flex:0 0 auto}
+.chip.lg{width:52px;height:52px;border-radius:14px;font-size:1.1rem}
+
+.view{display:none;max-width:1240px;margin:0 auto;padding-block:22px 46px}
+.view.on{display:block}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance}
+.kicker{margin:0;color:var(--moss);font-weight:800;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0 0 16px;max-width:46em}
+
+.hero h1{font-weight:900;font-size:clamp(2.2rem,5.2vw,4.2rem);line-height:1.14;margin:6px 0 12px}
+.hero .meta{margin:0;font-size:1.06rem}
+.alertbox{margin:18px 0 4px;background:var(--friend);border:1px solid var(--line);border-left:5px solid var(--alert);border-radius:12px;padding:12px 16px;max-width:60em}
+.alertbox b{color:var(--alert)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 6px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.3}
+.kpi small{display:block;color:var(--muted);font-size:.82rem}
+.profcard{margin:18px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px;overflow-x:auto}
+.profcard>svg,.mini>svg{width:100%;display:block}
+.daykey{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;margin:8px 2px 2px}
+.daykey button{display:grid;grid-template-columns:14px auto 1fr;align-items:center;gap:8px;border:0;background:none;text-align:left;padding:4px 6px;border-radius:8px;cursor:pointer}
+.daykey button:hover{background:var(--bg)}
+.daykey button.dim{opacity:.35}
+.daykey i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.daykey b{font-size:.86rem;white-space:nowrap}
+.daykey span{font-size:.84rem;color:var(--muted);line-height:1.35}
+.note{font-size:.8rem;color:var(--muted);margin:6px 2px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.three article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 18px}
+.three small{display:block;font-size:.76rem;font-weight:800;letter-spacing:.08em;color:var(--moss)}
+.three strong{display:block;font-family:var(--serif);font-size:1.16rem;margin:6px 0}
+.three p{margin:0;color:var(--muted);font-size:.93rem}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.dcard{border:1px solid var(--line);border-top:4px solid var(--c);background:var(--card);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.dcard:hover{border-color:var(--sun)}
+.dcard .hd{display:flex;align-items:center;gap:9px}
+.dcard .hd b{font-family:var(--serif)}
+.dcard .rt{font-family:var(--serif);font-weight:900;font-size:1.1rem;line-height:1.35}
+.dcard .st{font-size:.88rem;color:var(--muted)}
+.dcard .stay{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+
+.dtop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+.dtop>div{min-width:0}
+.banner{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:230px;height:100%;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(150deg,var(--c),#1B2E27);color:#fff}
+.banner b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.3}
+.banner span{display:block;margin-top:8px;font-size:.9rem;opacity:.85}
+.banner .big{font-family:var(--serif);font-weight:900;font-size:3.2rem;line-height:1;margin-top:14px}
+.dhead{display:flex;align-items:center;gap:14px;margin:4px 0 4px}
+.dhead .when{margin:0;color:var(--muted);font-weight:700}
+.dhead h2{margin:0;font-weight:900;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.25}
+.lead{font-size:1.04rem;margin:6px 0 0;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 22px;padding:12px 0;margin:14px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats dt{font-size:.78rem;color:var(--muted)}
+.stats dd{margin:0;font-weight:700;font-size:1.02rem}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.stack{display:grid;gap:16px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}
+.panel h3{margin:0 0 8px;font-size:1.06rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h3 .tagi{font-family:var(--sans);font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--mist);color:var(--muted)}
+.panel ul{margin:0;padding-left:1.15em}
+.panel li{margin:6px 0}
+.panel.friend{border-left:5px solid var(--sun);background:var(--friend)}
+.panel.verify{border-left:5px solid var(--verifyline);background:var(--verify)}
+.panel.check{border-left:5px solid var(--moss)}
+.panel.gate{border-left:5px solid var(--alert)}
+.panel.stay{background:var(--stay)}
+.src{font-size:.8rem;margin-left:6px;white-space:nowrap}
+.times{list-style:none;margin:4px 0 0;padding:0;position:relative}
+.times:before{content:"";position:absolute;left:78px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.times li{display:grid;grid-template-columns:70px 18px minmax(0,1fr);gap:9px;padding:5px 0}
+.times time{color:var(--moss);font-weight:800;font-size:.9rem}
+.times .mk{width:12px;height:12px;border:2px solid var(--moss);border-radius:50%;background:var(--card);margin:6px 3px;z-index:1}
+.times .mk.peak{background:var(--sun);border-color:var(--ink)}
+.times b{display:block;line-height:1.4}
+.times .alt{font-weight:700}
+.times .segs{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 0}
+.times .segs span{font-size:.74rem;background:var(--mist);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.times .rem{display:block;font-size:.84rem;color:var(--muted);margin:3px 0 0}
+.mini text{font-family:var(--sans)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.pager button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left;max-width:48%}
+.pager button[disabled]{visibility:hidden}
+.pager small{display:block;color:var(--muted);font-size:.76rem}
+.pager .next{text-align:right}
+.fade{animation:fade .22s ease}@keyframes fade{from{opacity:.3}to{opacity:1}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel h2{margin:0 0 8px;font-size:1.3rem}
+.date{color:var(--moss);font-weight:800;white-space:nowrap}
+.warn{color:var(--alert);font-weight:800}
+.checklist{list-style:none;padding:0!important}
+.checklist li{padding-left:26px;position:relative}
+.checklist li:before{content:"□";position:absolute;left:0;color:var(--moss);font-size:1.15rem}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{font-size:.8rem;color:var(--muted);font-weight:700}
+.srclist{list-style:none;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.srclist small{display:block;color:var(--muted)}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.foot p{margin:3px 0;max-width:60em}
+
+@media (max-width:1000px){.kpi{grid-template-columns:1fr 1fr}.three,.days{grid-template-columns:1fr}.daykey{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.dgrid,.two,.dtop{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop .banner{min-height:150px}}
+@media (max-width:600px){
+  .view{padding-block:16px 40px}
+  .panel{padding:14px 16px}
+  .daykey{grid-template-columns:1fr}
+  .times:before{left:66px}
+  .times li{grid-template-columns:58px 18px minmax(0,1fr);gap:7px}
+  .pager{position:sticky;bottom:0;background:var(--bar);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .pager .pn{display:none}
+  .srclist{grid-template-columns:1fr}
+  .node{flex:0 0 auto;min-width:0}
+  .node small{display:none}
+}
+.kv{margin:0 0 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111}
+.kv img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
+.hero .sword{color:var(--sun)}
+.hero .red{color:var(--alert)}
+.tagline{margin:0 0 10px;font-family:var(--serif);font-weight:700;font-size:1.12rem;color:var(--muted)}
+.times .segs span.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.dtot{margin:-2px 0 4px;font-weight:700;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dtot span{font-size:.78rem;color:var(--muted);font-weight:400}
+.dtot i{font-style:normal;color:var(--line)}
+
+/* 陽光文青：晴空藍、午後陽光黃、松林綠；手寫標題＋拍立得照片 */
+.hand,h1,h2,h3,.brand,.dcard .rt,.three strong,.pol figcaption b,.kpi b{font-family:var(--hand)}
+h1,h2{font-weight:700;letter-spacing:.01em}
+.hero{position:relative;padding:22px 22px 18px;border-radius:22px;background:linear-gradient(160deg,var(--skyband),var(--sunband));overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.75),rgba(255,226,140,0) 70%);pointer-events:none}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem)}
+.hero .sword{color:var(--sun)}
+.tagline{margin:0 0 10px;font-family:var(--hand);font-size:1.18rem;color:var(--muted)}
+.strip{display:flex;gap:22px;overflow-x:auto;padding:14px 6px 20px;scroll-snap-type:x mandatory}
+.strip .pol{flex:0 0 230px;scroll-snap-align:start;cursor:pointer}
+.pol{margin:0;background:var(--paper);padding:10px 10px 12px;border-radius:4px;box-shadow:0 6px 18px rgba(20,40,60,.14);transform:rotate(var(--r));transition:transform .2s;position:relative}
+.pol:hover{transform:rotate(0deg) translateY(-3px)}
+.pol:before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:rgba(255,226,140,.75);transform:rotate(-3deg)}
+.pol .ph{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:#cfe3ee}
+.pol .ph svg,.pol .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pol .ph img{z-index:1}
+.pol .tag{position:absolute;left:8px;bottom:6px;font-size:.7rem;color:#36505E;background:rgba(255,255,255,.7);padding:0 7px;border-radius:999px}
+.pol figcaption{padding:8px 2px 0;color:#2C3A40}
+.pol figcaption b{display:block;font-size:1.12rem;line-height:1.3}
+.pol figcaption span{display:block;font-size:.86rem;color:#5C6B72;line-height:1.5}
+.pol .dl{display:block;font-size:.74rem;color:#8A979E;margin-bottom:2px}
+.dtop .pol{align-self:center;max-width:430px;justify-self:center;width:100%}
+.sights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:24px 0 6px;padding:8px 4px;max-width:860px}
+.sights h3{grid-column:1/-1;margin:0;font-size:1.4rem}
+.times time{color:var(--moss)}
+.three article{border-radius:18px}
+.dcard{border-radius:18px}
+
+@media (max-width:600px){.sights{grid-template-columns:1fr}.strip .pol{flex-basis:200px}.hero{padding:18px 16px 14px}}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.brief{background:var(--card,#fff);border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px rgba(60,50,20,.08);border:1px solid rgba(0,0,0,.06)}
+.brief h3{margin:0 0 10px;font-size:1.25rem}
+.brief h4{margin:14px 0 6px;font-size:.95rem;display:flex;align-items:center;gap:6px}
+.brief h4.see{color:#C2802B}.brief h4.care{color:#A6432C}
+.brief ul{margin:0;padding-left:1.1em}.brief li{margin:4px 0;line-height:1.6}
+.brief li b{font-weight:700}
+.bstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:14px 0 8px}
+.bcard{background:var(--card,#fff);border-radius:16px;padding:16px 18px;border:1px solid rgba(0,0,0,.07);border-top:5px solid var(--c);cursor:pointer;line-height:1.55}
+.bcard .dl{font-size:.78rem;color:var(--muted,#8A979E)}
+.bcard b{display:block;font-size:1.05rem;margin:2px 0 8px}
+.bcard p{margin:4px 0;font-size:.9rem}
+.bcard p b{display:inline;font-size:inherit;margin:0}
+.brief h4.water{color:#2C7DA0}.brief h4.sig{color:#5B6C8F}
+.bcard .s{color:#8A5A14}.bcard .w{color:#A6432C}
+.brief svg.sk{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px;background:#FBF6EC;box-shadow:inset 0 0 0 1px rgba(107,91,115,.12)}
+.bcard svg.sk{display:block;width:calc(100% + 36px);height:auto;margin:-16px -18px 10px;border-radius:11px 11px 0 0}
+.bcard{overflow:hidden}
+.dprof{margin-top:18px;background:var(--card,#fff);border:1px solid rgba(0,0,0,.07);border-radius:16px;padding:14px 16px 10px}
+.dprof h3{margin:0 0 6px;font-size:1.05rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar gut">
+    <button class="brand" data-view="home"><i></i>能高安東軍 2027</button>
+    <nav class="views" aria-label="頁面">
+      <button data-view="home">總覽</button>
+      <button data-view="prep">行前與交通</button>
+    </nav>
+  </div>
+  <nav class="tl gut" id="tl" aria-label="選擇日期"></nav>
+</header>
+
+<main>
+  <section class="view gut" id="v-home">
+    <div class="hero">
+      <p class="kicker">雲天宮進・奧萬大出｜五天四夜</p>
+      <h1>走一趟<br><span class="sword">能高安東軍</span>的湖泊稜線</h1>
+      <p class="tagline">從天池山莊沿中央山脈往南，經大陸池、白石池、萬里池、屯鹿池，最後下到奧萬大。</p>
+      <p class="meta"><b class="num">2027/3/25（四）–3/29（一）｜07:30 高鐵臺中站集合，17:25 回到高鐵臺中站</b></p>
+      <p class="sub" style="margin-top:10px">第一晚住天池山莊，之後三晚在大陸池、萬里池、第二獵寮紮營。5 座百岳：能高山主峰、能高南峰、光頭山、白石山、安東軍山。時間、海拔、里程、水源都照隊伍行程表；路程時間以上河步程乘上比例（0.85–1）再加休息。</p>
+    </div>
+
+    <div class="alertbox">
+      <b>3 月底日出約 05:50、日落約 18:15。</b>D3 03:30 出發，前兩個多小時摸黑，04:29 的垂直岩壁拉繩在天亮前；D3 全程 12.5 小時，是五天中最長的一天。3,000 m 稜線 3 月仍可能結霜，冷鋒來時夜間低於 0°C。D4 下午之後與 D5 要多次過溪，雨後溪水暴漲就不要硬過。
+    </div>
+
+    <div class="kpi" id="kpi"></div>
+
+    <h2 class="hand" style="margin:30px 0 4px;font-size:1.6rem">五天的看點</h2>
+    <p class="sub">每天最值得停下來的地方，和最要小心的一件事。點卡片看當天細節。</p>
+    <div class="bstrip" id="strip"></div>
+
+    <div class="profcard">
+      <svg id="rmap" role="img" aria-label="能高安東軍路線拓樸示意"></svg>
+      <p class="note">路線拓樸示意：位置與線長不按真實比例。雙線是原路往返（D4 安東軍山）。點任一段可跳到當天。</p>
+    </div>
+
+    <div class="profcard">
+      <svg id="prof" role="img" aria-label="全程高度剖面"></svg>
+      <div class="daykey" id="daykey"></div>
+      <p class="note">高度取自 2026/11 實走 GPX，手機高度有漂移，已用行程表各點海拔逐段校正；每日里程照行程表。點任一段可跳到當天。</p>
+    </div>
+
+    <div class="three">
+      <article style="--c:#2C7DA0"><small>水</small><strong>沿線水源多，但要下切</strong><p>天池山莊、大陸池（下切 10 分鐘）、白石妹池、屯鹿妹池旁小溪、兩個獵寮的溪溝都有活水。萬里池行程表沒列水源，D3 在白石池補足。</p></article>
+      <article style="--c:#C85A3C"><small>路況</small><strong>頭尾兩段落石、過溪</strong><p>能高越嶺西段 3K+200、6K、10K（大崩壁）易落石，快速通過；D5 萬大南溪多次過溪，雨後不涉溪。</p></article>
+      <article style="--c:#3E7D5A"><small>體力分配</small><strong>D3 最長、D4 最陡</strong><p>D3 15 km、03:30–16:03 連上四座百岳；D4 從安東軍山三岔路一路陡下約 900 m 到第二獵寮；D5 走 8 小時半才出山。</p></article>
+    </div>
+
+    <h2 class="hand" style="margin:34px 0 4px;font-size:1.6rem">一天一頁</h2>
+    <p class="sub">D1–D5 是五天四夜主線。點卡片看當天的時刻、撤退判斷、水和住宿。</p>
+    <div class="days" id="daycards"></div>
+
+    <div class="cta">
+      <button class="btn" data-go="d1">從 D1 開始看</button>
+      <button class="btn ghost" data-view="prep">行前與交通</button>
+    </div>
+  </section>
+
+  <section class="view gut" id="v-day"><article id="day" aria-live="polite"></article></section>
+
+  <section class="view gut" id="v-prep">
+    <div class="hero"><p class="kicker">Before the trail</p><h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">行前與交通</h1></div>
+    <p class="sub">下面依時間排列要先確認的事、交通、水源、裝備和撤退方式。</p>
+
+    <div class="two">
+      <div class="panel gate">
+        <h2>一定要先確認的事</h2>
+        <ul>
+          <li><b>天池山莊床位</b>　3/25 住宿：1/24 開放申請（住宿日前 60 天），2/23 15:00 抽籤（前 30 天），16:00 公布；抽中要在期限內繳費。</li>
+          <li><b>入山證</b>　仁愛鄉山地管制區，入山前 3–124 天可申請。</li>
+          <li><b>步道開放</b>　能高越嶺西段近年常因颱風、地震、豪雨封閉；出發前一週看林業保育署南投分署公告。</li>
+          <li><b>天池山莊</b>　2025 年起只提供住宿、不供餐；2026 年中山莊基地台受損，確認是否修復。</li>
+          <li><b>接駁</b>　3/25 高鐵臺中 → 雲天宮登山口；3/29 奧萬大 13:40 → 埔里 → 高鐵臺中。</li>
+          <li><b>帳篷</b>　後三晚紮營（大陸池、萬里池、第二獵寮），帳篷與炊具分配好。</li>
+        </ul>
+      </div>
+      <div class="panel check">
+        <h2>時程</h2>
+        <ul class="checklist">
+          <li><span class="date">1/24</span>　天池山莊 3/25 床位開放申請。</li>
+          <li><span class="date">2/23</span>　天池山莊抽籤、公布、繳費。</li>
+          <li><span class="date">2/25 00:00</span>　去程 3/25 高鐵開放預訂。</li>
+          <li><span class="date">3/1 00:00</span>　回程 3/29 高鐵開放預訂。</li>
+          <li><span class="date">出發前一週</span>　確認步道與奧萬大開放、接駁；入山證。</li>
+          <li><span class="date">出發前 3 天</span>　Windy（ECMWF）＋氣象署山區預報看 48–72 小時，決定照走或延期。</li>
+          <li><span class="date">每晚</span>　看隔天天氣，對照當天的撤退判斷。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>高鐵</h2>
+        <div class="tbl"><table>
+          <thead><tr><th></th><th>開放預訂</th><th>建議車次／時間</th></tr></thead>
+          <tbody>
+            <tr><td>去程 3/25（四）</td><td>2/25（四）00:00</td><td>台北、板橋：0203、0803；桃園、新竹、南港：0803；左營、台南、嘉義：1202、0802</td></tr>
+            <tr><td>回程 3/29（一）</td><td>3/1（一）00:00</td><td>預定 17:25 到高鐵臺中；訂 18:30 以後的班次較保險</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="panel">
+        <h2>水源一覽</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>地點</th><th>水源</th><th>怎麼用</th></tr></thead>
+          <tbody>
+            <tr><td>雲海保線所</td><td>水龍頭</td><td>D1 午餐補水</td></tr>
+            <tr><td>天池山莊</td><td>山泉、山屋水龍頭</td><td>D2 背足稜線行動水</td></tr>
+            <tr><td>大陸池營地</td><td>右切下約 10 分鐘，馬海濮溪源頭活水</td><td>D2 傍晚取水；D3 03:30 前背足</td></tr>
+            <tr><td>白石池營地</td><td>白石妹池活水</td><td>D3 補足到萬里池</td></tr>
+            <tr><td>萬里池營地</td><td>行程表未列</td><td>以白石池背上來的水為主</td></tr>
+            <tr><td>屯鹿池</td><td>屯鹿妹池旁小溪流</td><td>D4 補水</td></tr>
+            <tr><td>第一獵寮、第二獵寮</td><td>溪溝活水</td><td>D4 晚、D5 早</td></tr>
+            <tr><td>金杏真路岔路口之後</td><td>溪流活水</td><td>D5 沿途補</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:8px">高山池水、溪溝水都過濾或煮沸再喝。</p>
+      </div>
+      <div class="panel">
+        <h2>訊號</h2>
+        <ul>
+          <li><b>能高越嶺道</b>　南投分署：最後可通訊點約在步道 10K；回報時離開大崩壁區域。</li>
+          <li><b>天池山莊</b>　2026 年中曾報基地台遭雷擊與大雨毀損，即該區沒有訊號；出發前確認。</li>
+          <li><b>稜線</b>　卡賀爾山、能高主峰、能高南峰、光頭山、白石山、安東軍山等高點較有機會收到中華電信；營地不一定有。</li>
+          <li><b>回報</b>　每天傍晚前在最後一個高點先跟留守人報平安；D4 的最後回報點是安東軍山。</li>
+        </ul>
+        <p class="note" style="margin-top:8px">行程表沒有訊號紀錄；以上依公開資料整理，出發前再問近期走過的山友。沒有訊號時一樣可以撥 112。</p>
+      </div>
+      <div class="panel">
+        <h2>裝備重點</h2>
+        <ul>
+          <li><b>帳篷、睡墊、睡袋</b>　後三晚紮營；3,000 m 夜間可能低於 0°C，第二獵寮很潮濕。</li>
+          <li><b>五天糧食</b>　天池山莊不供餐；埔里 7-11 是最後補給。</li>
+          <li><b>輕冰爪</b>　3 月清晨稜線、陰面可能結霜。</li>
+          <li><b>手套</b>　D3 垂直岩壁、光頭山之後下地形都要拉繩。</li>
+          <li><b>頭燈與備用電池</b>　D3 03:30、D5 05:00 摸黑出發。</li>
+          <li><b>過溪</b>　D4 下午、D5 多次過溪，準備溯溪鞋或可泡水的鞋、乾襪。</li>
+          <li><b>濾水器</b>　池水、溪溝水過濾煮沸。</li>
+          <li><b>雙杖</b>　D4 長陡下、D5 溪谷段。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>數據怎麼讀</h2>
+        <ul>
+          <li>左欄時刻<b>照隊伍行程表</b>（含休息與用餐），兩個時間表示到達與出發（例如 09:18–09:48，休息 30 分）。</li>
+          <li>每站下方的「路程」是行程表的路程時間（上河步程乘上當天比例：D1 0.85、D2 D3 0.9、D4 D5 1）。</li>
+          <li><b>距離</b>每段與每天里程照行程表；D5 大崩壁到奧萬大吊橋之間沒有分段里程，依路程時間比例分配，標「約」。</li>
+          <li><b>爬升／下降與高度剖面</b>取自 2026/11/24–29 實走 GPX 的高度（濾掉 15 m 以內的跳動）；原始高度有漂移，已用行程表各點海拔逐段校正，數字是估計值。GPX 只用來畫起伏，時間與里程不採用。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>撤退判斷</h2>
+        <ul>
+          <li><b>D1</b>　豪雨、颱風外圍不出發；10K 大崩壁不在天黑後、不在雨中通過。</li>
+          <li><b>D2</b>　天候明顯變差，在光被八表前退回天池山莊；13:00 未到能高主峰就不久留。</li>
+          <li><b>D3</b>　11:30 未離開光頭山、或 13:30 未離開白石池，就在白石池營地迫降。</li>
+          <li><b>D4</b>　下雨溪水暴漲就不過溪，留在第一獵寮或等水退。</li>
+          <li><b>D5</b>　萬大南溪水急不涉溪，退回營地或原地待援，不改走溪床。</li>
+          <li><b>中途撤退</b>　D2 以前退回天池山莊、屯原；過能高南峰後，往前到奧萬大與往回差不多，依天候與位置判斷。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h2>來源</h2>
+      <p class="sub" style="margin-bottom:12px">路況、步道開放會變動；本頁以 2026/12/15 整理的資料為版本日期。</p>
+      <ul class="srclist" id="srclist"></ul>
+    </div>
+
+    <div class="foot">
+      <p>時間照隊伍行程表（含休息與用餐）；實際依天氣、路況與隊伍腳程調整。</p>
+      <p>高度剖面與爬升下降取自 GPX，並以行程表各點海拔校正；每日里程照行程表。</p>
+      <p>2026 年 12 月版</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const C={d0:"#8AA6B8",d1:"#3E7D5A",d2:"#4E93BF",d3:"#7FA548",d4:"#E09A2E",d5:"#D0684A",d6:"#7C6BB0"};
+const SRC={};
+const SRCLIST=[
+ ["隊伍行程表（能高安東軍 3/25–3/29，5 張）",null,"本手冊時間、海拔、里程、水源的依據"],
+ ["能高安東軍六日 GPX（2026/11/24–29 實走）",null,"只取高度：爬升下降與剖面，並以行程表各點海拔校正"],
+ ["林業保育署｜天池山莊住宿申請","https://tconline.forest.gov.tw/room/","住宿日前 60 天開放、前 30 天抽籤"],
+ ["自由時報｜能高越嶺西段易落石路段、天池山莊通訊受損","https://news.ltn.com.tw/news/life/breakingnews/5487883","3K+200、6K、10K；最後可通訊點 10K"],
+ ["公視｜山友改走萬大南溪水路受困","https://news.pts.org.tw/article/689097","D5 過溪與撤退判斷"],
+ ["中央社｜能高越嶺西段搶修、改雲天宮入口","https://www.cna.com.tw/news/aloc/202412030197.aspx","雲天宮入口路線；天池山莊只住宿不供餐"],
+ ["微笑台灣｜能高安東軍併走牡丹池","https://smiletaiwan.cw.com.tw/article/4737","景點描述"]
+];
+const TRK={"d1": [[0.0, 1980], [0.1, 2001], [0.2, 2024], [0.3, 2050], [0.4, 2073], [0.5, 2096], [0.6, 2125], [0.7, 2151], [0.8, 2179], [0.9, 2214], [1.0, 2234], [1.1, 2255], [1.2, 2252], [1.3, 2257], [1.4, 2284], [1.5, 2314], [1.6, 2336], [1.7, 2369], [1.8, 2395], [1.9, 2389], [2.0, 2375], [2.1, 2355], [2.2, 2355], [2.3, 2347], [2.4, 2336], [2.5, 2316], [2.6, 2297], [2.7, 2278], [2.8, 2264], [2.9, 2248], [3.0, 2234], [3.1, 2237], [3.2, 2243], [3.3, 2252], [3.4, 2260], [3.5, 2271], [3.6, 2281], [3.7, 2294], [3.8, 2305], [3.9, 2313], [4.0, 2317], [4.1, 2329], [4.2, 2334], [4.3, 2337], [4.4, 2340], [4.5, 2350], [4.6, 2350], [4.7, 2344], [4.8, 2346], [4.9, 2348], [5.0, 2355], [5.1, 2373], [5.2, 2388], [5.3, 2403], [5.4, 2427], [5.5, 2440], [5.6, 2426], [5.7, 2416], [5.8, 2406], [5.9, 2399], [6.0, 2408], [6.1, 2409], [6.2, 2409], [6.3, 2411], [6.4, 2415], [6.5, 2426], [6.6, 2435], [6.7, 2445], [6.8, 2455], [6.9, 2461], [7.0, 2474], [7.1, 2487], [7.2, 2508], [7.3, 2525], [7.4, 2543], [7.5, 2558], [7.6, 2568], [7.7, 2583], [7.8, 2588], [7.9, 2594], [8.0, 2600], [8.1, 2602], [8.2, 2606], [8.3, 2615], [8.4, 2621], [8.5, 2627], [8.6, 2638], [8.7, 2645], [8.8, 2651], [8.9, 2658], [9.0, 2673], [9.1, 2679], [9.2, 2691], [9.3, 2700], [9.4, 2702], [9.5, 2714], [9.6, 2729], [9.7, 2744], [9.8, 2741], [9.9, 2752], [10.0, 2751], [10.1, 2745], [10.2, 2743], [10.3, 2747], [10.4, 2756], [10.5, 2762], [10.6, 2762], [10.7, 2763], [10.8, 2764], [10.9, 2767], [11.0, 2772], [11.1, 2771], [11.2, 2775], [11.3, 2784], [11.4, 2795], [11.5, 2806], [11.6, 2807], [11.7, 2808], [11.8, 2816], [11.9, 2819], [12.0, 2818], [12.1, 2827], [12.2, 2835], [12.3, 2843], [12.4, 2848], [12.5, 2848], [12.6, 2851], [12.7, 2856], [12.8, 2872], [12.9, 2856], [13.0, 2860]], "d2": [[0.0, 2860], [0.1, 2857], [0.2, 2857], [0.3, 2858], [0.4, 2861], [0.5, 2859], [0.6, 2855], [0.7, 2856], [0.8, 2860], [0.9, 2860], [1.0, 2852], [1.1, 2849], [1.21, 2846], [1.31, 2847], [1.41, 2846], [1.51, 2842], [1.61, 2839], [1.71, 2837], [1.81, 2832], [1.91, 2831], [2.01, 2828], [2.11, 2822], [2.21, 2818], [2.31, 2813], [2.41, 2811], [2.51, 2807], [2.61, 2801], [2.71, 2799], [2.81, 2797], [2.91, 2799], [3.02, 2799], [3.12, 2800], [3.22, 2808], [3.32, 2815], [3.42, 2816], [3.52, 2822], [3.62, 2826], [3.72, 2827], [3.82, 2821], [3.92, 2815], [4.02, 2806], [4.12, 2821], [4.22, 2835], [4.32, 2849], [4.42, 2858], [4.52, 2877], [4.62, 2882], [4.72, 2880], [4.82, 2876], [4.92, 2882], [5.03, 2889], [5.12, 2898], [5.23, 2895], [5.33, 2887], [5.43, 2882], [5.53, 2898], [5.63, 2929], [5.73, 2956], [5.83, 2998], [5.93, 3009], [6.03, 3031], [6.13, 3050], [6.23, 3059], [6.33, 3092], [6.43, 3106], [6.53, 3133], [6.63, 3173], [6.73, 3185], [6.83, 3176], [6.93, 3169], [7.04, 3188], [7.13, 3208], [7.24, 3244], [7.34, 3255], [7.44, 3263], [7.54, 3275], [7.64, 3298], [7.74, 3288], [7.84, 3280], [7.94, 3276], [8.04, 3271], [8.14, 3257], [8.24, 3250], [8.34, 3256], [8.44, 3229], [8.54, 3216], [8.64, 3209], [8.74, 3213], [8.84, 3185], [8.94, 3149], [9.04, 3110], [9.14, 3084], [9.25, 3058], [9.35, 3045], [9.45, 3039], [9.55, 3059], [9.65, 3065], [9.75, 3060], [9.85, 3034], [9.95, 3019], [10.05, 3000], [10.1, 3002]], "d3": [[0.0, 3002], [0.1, 3053], [0.2, 3098], [0.3, 3092], [0.4, 3095], [0.5, 3106], [0.6, 3113], [0.7, 3097], [0.8, 3095], [0.9, 3101], [1.0, 3105], [1.1, 3079], [1.2, 3078], [1.3, 3080], [1.4, 3092], [1.5, 3100], [1.6, 3111], [1.7, 3116], [1.8, 3127], [1.9, 3116], [2.0, 3111], [2.1, 3111], [2.2, 3116], [2.3, 3129], [2.4, 3154], [2.5, 3158], [2.6, 3154], [2.7, 3149], [2.8, 3157], [2.9, 3183], [3.0, 3200], [3.1, 3211], [3.2, 3223], [3.3, 3230], [3.4, 3210], [3.5, 3225], [3.6, 3244], [3.7, 3313], [3.8, 3392], [3.9, 3383], [4.0, 3388], [4.1, 3376], [4.2, 3378], [4.3, 3355], [4.4, 3330], [4.5, 3349], [4.6, 3330], [4.7, 3333], [4.8, 3336], [4.9, 3327], [5.0, 3324], [5.1, 3354], [5.2, 3383], [5.3, 3408], [5.4, 3397], [5.5, 3335], [5.6, 3281], [5.7, 3243], [5.8, 3217], [5.9, 3178], [6.0, 3130], [6.1, 3070], [6.2, 3009], [6.3, 2972], [6.4, 3005], [6.5, 3033], [6.6, 3033], [6.7, 3061], [6.8, 3057], [6.9, 3070], [7.0, 3092], [7.1, 3109], [7.2, 3127], [7.3, 3151], [7.4, 3153], [7.5, 3135], [7.6, 3113], [7.7, 3087], [7.8, 3059], [7.9, 3044], [8.0, 3039], [8.1, 3049], [8.2, 3065], [8.3, 3076], [8.4, 3074], [8.5, 3065], [8.6, 3054], [8.7, 3059], [8.8, 3088], [8.9, 3065], [9.0, 3054], [9.1, 3060], [9.2, 3056], [9.3, 3053], [9.4, 3048], [9.5, 3024], [9.6, 2982], [9.7, 2952], [9.8, 2923], [9.9, 2896], [10.0, 2862], [10.1, 2843], [10.2, 2831], [10.3, 2812], [10.4, 2815], [10.5, 2808], [10.6, 2784], [10.7, 2759], [10.8, 2759], [10.9, 2764], [11.0, 2756], [11.1, 2754], [11.2, 2752], [11.3, 2765], [11.4, 2766], [11.5, 2771], [11.6, 2773], [11.7, 2774], [11.8, 2771], [11.9, 2800], [12.0, 2819], [12.1, 2839], [12.2, 2868], [12.3, 2890], [12.4, 2887], [12.5, 2898], [12.6, 2912], [12.7, 2929], [12.8, 2953], [12.9, 2991], [13.0, 3008], [13.1, 3028], [13.2, 3040], [13.3, 3056], [13.4, 3061], [13.5, 3077], [13.6, 3098], [13.7, 3110], [13.8, 3118], [13.9, 3085], [14.0, 3053], [14.1, 3051], [14.2, 3022], [14.3, 2976], [14.4, 2921], [14.5, 2893], [14.6, 2864], [14.7, 2799], [14.8, 2786], [14.9, 2787], [15.0, 2786]], "d4": [[0.0, 2786], [0.1, 2828], [0.2, 2861], [0.3, 2908], [0.4, 2944], [0.5, 2922], [0.6, 2920], [0.7, 2921], [0.8, 2915], [0.9, 2919], [1.0, 2922], [1.1, 2921], [1.21, 2914], [1.31, 2884], [1.41, 2853], [1.51, 2815], [1.61, 2807], [1.71, 2798], [1.81, 2802], [1.91, 2790], [2.01, 2776], [2.11, 2775], [2.21, 2789], [2.31, 2792], [2.41, 2809], [2.51, 2823], [2.61, 2848], [2.71, 2853], [2.81, 2826], [2.91, 2797], [3.01, 2785], [3.12, 2780], [3.21, 2769], [3.31, 2774], [3.42, 2785], [3.52, 2801], [3.62, 2823], [3.72, 2826], [3.82, 2831], [3.92, 2859], [4.02, 2930], [4.12, 2981], [4.22, 3009], [4.32, 3044], [4.42, 3050], [4.52, 3051], [4.62, 3046], [4.72, 3052], [4.82, 3062], [4.92, 3017], [5.02, 2979], [5.12, 2943], [5.22, 2917], [5.33, 2906], [5.42, 2889], [5.53, 2857], [5.63, 2857], [5.73, 2839], [5.83, 2835], [5.93, 2807], [6.03, 2792], [6.13, 2760], [6.23, 2711], [6.33, 2665], [6.43, 2616], [6.53, 2588], [6.63, 2546], [6.73, 2485], [6.83, 2442], [6.93, 2421], [7.03, 2387], [7.13, 2375], [7.23, 2358], [7.33, 2351], [7.43, 2374], [7.54, 2384], [7.64, 2378], [7.74, 2362], [7.84, 2351], [7.94, 2354], [8.04, 2319], [8.14, 2296], [8.24, 2265], [8.34, 2251], [8.44, 2233], [8.54, 2200], [8.64, 2189], [8.74, 2198], [8.84, 2203], [8.94, 2193], [9.04, 2191], [9.14, 2182], [9.24, 2159], [9.34, 2176], [9.44, 2186], [9.54, 2182], [9.64, 2168], [9.75, 2130], [9.85, 2148], [9.95, 2135], [10.05, 2124], [10.15, 2111], [10.25, 2093], [10.35, 2072], [10.45, 2043], [10.55, 1999], [10.65, 1976], [10.7, 1950]], "d5": [[0.0, 1950], [0.1, 1937], [0.2, 1909], [0.3, 1896], [0.4, 1879], [0.5, 1845], [0.6, 1814], [0.7, 1769], [0.8, 1735], [0.9, 1725], [1.0, 1732], [1.1, 1699], [1.2, 1693], [1.3, 1684], [1.4, 1676], [1.5, 1674], [1.6, 1670], [1.7, 1663], [1.8, 1656], [1.9, 1653], [2.0, 1649], [2.1, 1643], [2.2, 1637], [2.3, 1633], [2.4, 1628], [2.5, 1623], [2.6, 1618], [2.7, 1614], [2.8, 1610], [2.9, 1607], [3.0, 1604], [3.1, 1600], [3.2, 1596], [3.3, 1594], [3.4, 1590], [3.5, 1587], [3.6, 1582], [3.7, 1578], [3.8, 1575], [3.9, 1572], [4.0, 1567], [4.1, 1559], [4.2, 1553], [4.3, 1545], [4.4, 1536], [4.5, 1528], [4.6, 1520], [4.7, 1517], [4.8, 1516], [4.9, 1512], [5.0, 1500], [5.1, 1480], [5.2, 1462], [5.3, 1442], [5.4, 1430], [5.5, 1421], [5.6, 1421], [5.7, 1415], [5.8, 1433], [5.9, 1479], [6.0, 1496], [6.1, 1504], [6.2, 1506], [6.3, 1489], [6.4, 1459], [6.5, 1459], [6.6, 1473], [6.7, 1483], [6.8, 1518], [6.9, 1485], [7.0, 1473], [7.1, 1459], [7.2, 1455], [7.3, 1455], [7.4, 1454], [7.5, 1452], [7.6, 1467], [7.7, 1485], [7.8, 1502], [7.9, 1527], [8.0, 1551], [8.1, 1574], [8.2, 1588], [8.3, 1608], [8.4, 1612], [8.5, 1630], [8.6, 1628], [8.7, 1612], [8.8, 1607], [8.9, 1600], [9.0, 1586], [9.1, 1585], [9.2, 1577], [9.3, 1562], [9.4, 1553], [9.5, 1542], [9.6, 1527], [9.7, 1526], [9.8, 1535], [9.9, 1565], [10.0, 1560], [10.1, 1559], [10.2, 1576], [10.3, 1602], [10.4, 1592], [10.5, 1585], [10.6, 1558], [10.7, 1538], [10.8, 1504], [10.9, 1483], [11.0, 1474], [11.1, 1475], [11.2, 1460], [11.3, 1436], [11.4, 1420], [11.5, 1401], [11.6, 1393], [11.7, 1372], [11.8, 1354], [11.9, 1337], [12.0, 1318], [12.1, 1300], [12.2, 1283], [12.3, 1261], [12.4, 1251], [12.5, 1235], [12.6, 1227], [12.7, 1215], [12.8, 1207], [12.9, 1210], [13.0, 1201], [13.1, 1201], [13.2, 1236], [13.3, 1264], [13.4, 1273], [13.5, 1267], [13.6, 1261], [13.7, 1258], [13.8, 1250], [13.9, 1243], [14.0, 1240]]};
+const DAYS=[{"id": "d1", "n": 1, "date": "3/25", "dow": "四", "short": "雲天宮・天池山莊", "title": "高鐵臺中 → 雲天宮登山口 → 雲海保線所 → 天池山莊", "lead": "07:30 高鐵臺中站集合，埔里 7-11 最後補給，09:50 到雲天宮登山口。走能高越嶺道西段 13 km，中午在雲海保線所午餐，15:37 到天池山莊。", "stats": [["出發", "10:00"], ["抵達", "15:37"], ["里程", "13.0 km"], ["住宿", "天池山莊"]], "gate": "10K 大崩壁一定要在天黑前、快速通過；14:30 還沒過松原駐在所，就放慢但不停留，抵達前不在崩塌段休息。天候差（豪雨、颱風外圍）不出發，天池山莊可依公告退費。", "tl": [["07:30", "高鐵臺中站集合", null, null, null, "集合地點待確認。", 0], ["08:15–08:25", "7-11 埔里勝財興門市", null, null, null, "車程 45 分；最後補給 10 分。", 0], ["09:50", "雲天宮登山口", "1,980 m", null, null, "車程 85 分；抵登山口整裝。", 0], ["10:00", "雲天宮登山口　啟登", "1,980 m", null, null, "上重裝出發。", 0], ["12:08–12:28", "雲海保線所", "2,350 m", "127.5 分", null, "午餐 20 分。 💧 保線所水龍頭", 0], ["13:45–13:55", "松原駐在所", "2,600 m", "76.5 分", null, "休息 10 分。過 10K 大崩壁要快速通過、不停留。", 0], ["15:37", "天池山莊", "2,860 m", "102 分", null, "入住山莊。 💧 山泉、山屋水龍頭", 0]], "trk": "d1", "marks": [[0, "雲天宮登山口", "1,980"], [4.5, "雲海保線所", "2,350"], [13.0, "天池山莊", "2,860"]], "tips": [], "verify": [["行程表 D1：路程 336 分（5:36），上河比例 0.85＋休息。"], ["能高越嶺西段易崩塌落石：3K+200、6K、10K（大崩壁），南投分署提醒快速通過、不要夜間通行。", "https://news.ltn.com.tw/news/life/breakingnews/5487883"]], "stay": ["天池山莊", "海拔 2,860 m；山泉、山屋水龍頭。2025 年起只提供住宿、不供餐（出發前確認）。明天 05:00 起床。"], "big": "2,860 m", "sights": []}, {"id": "d2", "n": 2, "date": "3/26", "dow": "五", "short": "能高主峰・大陸池", "title": "天池山莊 → 光被八表 → 卡賀爾山 → 能高山主峰 → 大陸池", "lead": "06:00 出發，經光被八表紀念碑上能高草原稜線，卡賀爾山吃早午餐，12:12 上能高山主峰，經台灣池，13:41 到大陸池營地紮營。", "stats": [["出發", "06:00"], ["抵達", "13:41"], ["里程", "10.1 km"], ["住宿", "大陸池營地（帳）"]], "gate": "13:00 還沒到能高山主峰，就不在山頂久留、直接下大陸池。稜線全程無遮蔽，午後起霧或雷雨就加快通過；天候明顯變差，在光被八表前可退回天池山莊。", "tl": [["06:00", "天池山莊", "2,860 m", null, null, "上重裝出發。 💧 山泉、山屋水龍頭", 0], ["06:45", "光被八表", "2,800 m", "45 分", null, "能高越嶺紀念碑，南投、花蓮縣界。", 0], ["09:18–09:48", "卡賀爾山", "3,101 m", "153 分", null, "早午餐 30 分。", 0], ["12:12–12:42", "能高山主峰", "3,262 m", "144 分", null, "休息 30 分。", 1], ["13:14", "台灣池", "3,070 m", "31.5 分", null, null, 0], ["13:41", "大陸池營地", "3,002 m", "27 分", null, "紮營。 💧 右切而下約 10 分鐘，馬海濮溪源頭活水", 0]], "trk": "d2", "marks": [[0, "天池山莊", "2,860"], [6.4, "卡賀爾山", "3,101"], [8.3, "能高山主峰", "3,262"], [10.1, "大陸池營地", "3,002"]], "tips": [], "verify": [["行程表 D2：路程 460.5 分（7:41），上河比例 0.9＋休息。"]], "stay": ["大陸池營地（紮營）", "海拔約 3,002 m；右切而下約 10 分鐘有馬海濮溪源頭活水。明天 02:30 起床，03:30 出發。"], "big": "3,262 m", "sights": []}, {"id": "d3", "n": 3, "date": "3/27", "dow": "六", "short": "南峰・光頭・白石", "title": "大陸池 → 能高南峰 → 光頭山 → 白石池 → 白石山 → 萬里池", "lead": "全程最長的一天。03:30 摸黑出發，04:29 過垂直岩壁拉繩，07:16 在南峰岔路口放重裝、輕裝上能高南峰。之後經南峰南鞍、3039 鞍上光頭山，下白石池、再上白石山，16:03 陡下到萬里池營地。", "stats": [["出發", "03:30"], ["抵達", "16:03"], ["里程", "15.0 km"], ["住宿", "萬里池營地（帳）"]], "gate": "11:30 還沒離開光頭山、或 13:30 還沒從白石池出發，就在白石池營地迫降（白石妹池活水），隔天再走白石山、萬里池。垂直岩壁拉繩在天亮前，結霜或下雨時等天亮再過。", "tl": [["03:30", "大陸池營地", "3,002 m", null, null, "上重裝、開頭燈出發。 💧 出發前背足當日行動水", 0], ["04:29", "垂直岩壁拉繩", "3,080 m", "58.5 分", null, "天還沒亮，一人一段、手套戴好。", 0], ["05:59", "能高南峰北嶺", "3,200 m", "90 分", null, "日出約 05:50。", 0], ["07:16", "南峰岔路口", "3,330 m", "76.5 分", null, "放重裝，輕裝登南峰。", 0], ["07:21–07:41", "能高南峰", "3,349 m", "5 分", null, "休息 20 分。", 1], ["07:44", "南峰岔路口", "3,330 m", "3 分", null, "取重裝續行。", 0], ["08:47", "南峰南鞍營地", "2,972 m", "63 分", null, null, 0], ["10:08", "3039 鞍營地", "3,039 m", "81 分", null, null, 0], ["11:02–11:22", "光頭山", "3,060 m", "54 分", null, "休息 20 分；之後下地形要拉繩。", 1], ["12:52", "白石池營地", "2,766 m", "90 分", null, "可迫降。 💧 白石妹池活水", 0], ["14:49–15:09", "白石山", "3,110 m", "117 分", null, "休息 20 分。", 1], ["16:03", "萬里池營地", "2,786 m", "54 分", null, "陡下到營地，紮營。", 0]], "trk": "d3", "marks": [[0, "大陸池營地", "3,002"], [4.5, "能高南峰", "3,349"], [9.1, "光頭山", "3,060"], [11.4, "白石池營地", "2,766"], [13.7, "白石山", "3,110"], [15.0, "萬里池營地", "2,786"]], "tips": [], "verify": [["行程表 D3：路程 752 分（12:32），上河比例 0.9＋休息。白石池營地標示「可迫降」。"]], "stay": ["萬里池營地（紮營）", "海拔約 2,786 m；行程表未列水源，在白石池補足再走。明天 05:00 起床。"], "big": "3,349 m", "sights": []}, {"id": "d4", "n": 4, "date": "3/28", "dow": "日", "short": "屯鹿池・安東軍山", "title": "萬里池 → 屯鹿池 → 安東軍山 → 第一獵寮 → 第二獵寮", "lead": "06:00 出發，08:00 到屯鹿池，在三岔路放重裝、輕裝來回安東軍山。之後一路陡下離開稜線，經第一獵寮、紅檜巨木，14:00 到第二獵寮營地。", "stats": [["出發", "06:00"], ["抵達", "14:00"], ["里程", "10.7 km"], ["住宿", "第二獵寮營地（帳）"]], "gate": "09:30 還沒到安東軍山三岔路，就縮短山頂停留。三岔路以下約 900 m 陡下、要過溪：下雨溪水暴漲就不硬過，留在第一獵寮或等水退。", "tl": [["06:00", "萬里池營地", "2,786 m", null, null, "上重裝出發。", 0], ["08:00", "屯鹿池", "2,830 m", "120 分", null, "💧 屯鹿妹池旁小溪流", 0], ["08:45", "安東軍山三岔路", "2,850 m", "45 分", null, "放重裝，輕裝來回。", 0], ["09:35–10:05", "安東軍山", "3,068 m", "50 分", null, "休息 30 分。", 1], ["10:40", "安東軍山三岔路", "2,850 m", "35 分", null, "取重裝。", 0], ["12:00", "第一合流點（第一獵寮）", "2,340 m", "80 分", null, "陡下、需過溪。 💧 溪溝活水", 0], ["12:50", "紅檜巨木", "2,190 m", "50 分", null, "陡下、需過溪。", 0], ["14:00", "第二獵寮營地", "1,950 m", "70 分", null, "紮營；前輩說很潮濕。 💧 溪溝活水", 0]], "trk": "d4", "marks": [[0, "萬里池營地", "2,786"], [2.8, "屯鹿池", "2,830"], [4.8, "安東軍山", "3,068"], [10.7, "第二獵寮營地", "1,950"]], "tips": [], "verify": [["行程表 D4：路程 480 分（8:00），上河比例 1＋休息。"]], "stay": ["第二獵寮營地（紮營）", "海拔約 1,950 m，溪溝活水；山友說很潮濕，帳篷、睡袋做好防潮。明天 04:00 起床。"], "big": "3,068 m", "sights": []}, {"id": "d5", "n": 5, "date": "3/29", "dow": "一", "short": "萬大南溪・奧萬大", "title": "第二獵寮 → 萬大南溪 → 松風嶺 → 奧萬大", "lead": "05:00 出發，經大崩壁下到萬大南溪，沿溪多次過溪、經四個支流合匯點，再翻三個越嶺點（第三是松風嶺），12:15 過奧萬大吊橋，13:25 出奧萬大森林遊樂區，接駁到埔里慶功、17:25 回高鐵臺中站。", "stats": [["出發", "05:00"], ["出山", "13:25"], ["里程", "14.0 km"], ["回程", "高鐵臺中 17:25"]], "gate": "萬大南溪多次過溪：雨後水急就不涉溪，原路退回營地等水退或原地待援，不要改走溪床溯溪（2024 年有隊伍改走水路受困求援）。10:30 還沒到第一越嶺點，就通知接駁與慶功晚一點。", "tl": [["05:00", "第二獵寮營地", "1,950 m", null, null, "💧 溪溝活水", 0], ["05:50", "大崩壁", null, "50 分", null, null, 0], ["06:50", "溪床營地", null, "60 分", null, null, 0], ["07:00", "金杏真路岔路口", "1,595 m", "10 分", null, "💧 溪流活水", 0], ["07:25", "萬大南溪合匯點", "1,570 m", "25 分", null, "多次過溪", 0], ["08:00", "第二支流合匯點", "1,510 m", "35 分", null, "多次過溪", 0], ["08:35", "第三支流合匯點", "1,490 m", "35 分", null, "多次過溪", 0], ["09:20", "第四支流合匯點", "1,455 m", "45 分", null, "多次過溪", 0], ["10:10", "第一越嶺點", "1,630 m", "50 分", null, null, 0], ["11:00", "第二越嶺點", "1,560 m", "50 分", null, null, 0], ["11:40", "第三越嶺點（松風嶺）", "1,475 m", "40 分", null, null, 0], ["12:15", "奧萬大吊橋", "1,300 m", "35 分", null, null, 0], ["13:25", "奧萬大森林遊樂區", "1,240 m", "70 分", null, "出山。", 0], ["13:40", "搭接駁車", null, null, null, "奧萬大森林遊樂區上車。", 0], ["15:00–16:40", "埔里市區慶功宴", null, null, null, "車程 80 分；可能挑火鍋店（或台中市區，可再議），合菜、下午休息。", 0], ["17:25", "高鐵臺中站", null, null, null, "車程 45 分，賦歸。回程高鐵訂 18:30 以後的班次較保險。", 0]], "trk": "d5", "marks": [[0, "第二獵寮營地", "1,950"], [7.19, "第四支流合匯點", "1,455"], [8.59, "第一越嶺點", "1,630"], [14.0, "奧萬大森林遊樂區", "1,240"]], "tips": [], "verify": [["行程表 D5：路程 505 分（8:25），上河比例 1。大崩壁到奧萬大吊橋之間各點里程，依路程時間比例分配。"], ["2024/9：5 名山友最後一天改走萬大南溪水路，因水流湍急受困，由消防局與林業署護送脫困；搜救專家建議原路折返或原地待援。", "https://news.pts.org.tw/article/689097"]], "stay": ["回程", "奧萬大 13:40 接駁 → 埔里慶功宴 → 17:25 高鐵臺中站。回程高鐵訂 18:30 以後的班次較保險。"], "big": "14 km", "sights": []}];
+DAYS.forEach(d=>{if(d.trk){d.pts=TRK[d.trk];d.len=d.pts[d.pts.length-1][0];}});
+const DAYLINE={"d1": "高鐵臺中 → 雲天宮 → 天池山莊｜10:00–15:37", "d2": "卡賀爾山 → 能高山主峰 → 大陸池｜06:00–13:41", "d3": "能高南峰 → 光頭山 → 白石山 → 萬里池｜03:30–16:03", "d4": "屯鹿池 → 安東軍山 → 第二獵寮｜06:00–14:00", "d5": "萬大南溪 → 松風嶺 → 奧萬大｜05:00–13:25"};
+const SEG={"d1": {"segs": [null, null, null, null, "4.5 km｜↑516 ↓151 m", "3.5 km｜↑259 ↓17 m", "5.0 km｜↑266 ↓0 m"], "tot": "13.0 km｜↑1,041 m｜↓168 m｜路程 5:36"}, "d2": {"segs": [null, "2.6 km｜↑0 ↓45 m", "3.8 km｜↑291 ↓0 m", "1.9 km｜↑178 ↓33 m", "0.9 km｜↑0 ↓185 m", "0.9 km｜↑16 ↓74 m"], "tot": "10.1 km｜↑485 m｜↓337 m｜路程 7:41"}, "d3": {"segs": [null, "1.3 km｜↑119 ↓42 m", "1.7 km｜↑120 ↓0 m", "1.4 km｜↑192 ↓62 m", "0.1 km｜↑19 ↓0 m", "0.1 km｜↑0 ↓19 m", "1.7 km｜↑74 ↓432 m", "1.7 km｜↑170 ↓98 m", "1.1 km｜↑64 ↓38 m", "2.3 km｜↑19 ↓323 m", "2.3 km｜↑332 ↓0 m", "1.3 km｜↑0 ↓311 m"], "tot": "15.0 km｜↑1,109 m｜↓1,325 m｜路程 12:32"}, "d4": {"segs": [null, "2.8 km｜↑230 ↓168 m", "1.1 km｜↑58 ↓46 m", "0.9 km｜↑203 ↓0 m", "0.9 km｜↑0 ↓205 m", "2.3 km｜↑41 ↓535 m", "1.1 km｜↑0 ↓119 m", "1.6 km｜↑17 ↓249 m"], "tot": "10.7 km｜↑549 m｜↓1,322 m｜路程 8:00"}, "d5": {"segs": [null, "1.3 km｜↑0 ↓261 m", "約 1.7 km｜↑0 ↓79 m", "約 0.3 km｜↑0 ↓0 m", "約 0.7 km｜↑0 ↓16 m", "約 1.0 km｜↑0 ↓50 m", "約 1.0 km｜↑45 ↓89 m", "約 1.3 km｜↑50 ↓69 m", "約 1.4 km｜↑165 ↓0 m", "約 1.4 km｜↑28 ↓101 m", "約 1.1 km｜↑31 ↓117 m", "1.0 km｜↑0 ↓170 m", "1.9 km｜↑58 ↓111 m", null, null, null], "tot": "14.0 km｜↑377 m｜↓1,063 m｜路程 8:25"}};
+const SKY={d0:["#FFE7B3","#BFE0F2"],d1:["#FFE2A8","#9FD0EC"],d2:["#FFD6A0","#A9D4EE"],d3:["#FFF0BE","#B6E0F0"],d4:["#FFDDA6","#9CCBE8"],d5:["#FFD3A2","#A3CCEB"],d6:["#FFE4B0","#B0D6EE"]};
+function scene(k,id,seed){
+  const c=C[id],[s1,s2]=SKY[id],g=`g${id}${seed}`;
+  const hills=`<path d="M0 132 L48 96 L86 118 L130 70 L168 104 L210 82 L252 112 L300 90 L300 200 L0 200Z" fill="${c}" opacity=".45"/>
+    <path d="M0 150 L60 118 L110 142 L160 110 L214 140 L262 120 L300 136 L300 200 L0 200Z" fill="${c}" opacity=".8"/>`;
+  const extra={
+   lake:`<ellipse cx="150" cy="168" rx="70" ry="13" fill="#CFEAF6"/><ellipse cx="150" cy="168" rx="40" ry="6" fill="#ffffff" opacity=".6"/>`,
+   river:`<path d="M0 182 C60 170 90 192 150 180 S240 170 300 184 L300 200 L0 200Z" fill="#CFEAF6"/>`,
+   fall:`<rect x="140" y="96" width="16" height="78" rx="6" fill="#ffffff" opacity=".9"/><ellipse cx="148" cy="178" rx="34" ry="8" fill="#CFEAF6"/>`,
+   hut:`<path d="M126 150 L150 132 L174 150 Z" fill="#F7F3EA"/><rect x="131" y="150" width="38" height="22" fill="#F7F3EA"/><rect x="146" y="158" width="8" height="14" fill="${c}"/>`,
+   town:`<rect x="96" y="150" width="26" height="22" fill="#F7F3EA"/><rect x="132" y="142" width="30" height="30" fill="#F7F3EA"/><rect x="172" y="152" width="22" height="20" fill="#F7F3EA"/>`,
+   peak:`<path d="M112 150 L150 66 L188 150Z" fill="${c}"/><path d="M150 66 L138 92 L150 86 L162 92Z" fill="#ffffff" opacity=".75"/>`,
+   ridge:`<path d="M0 160 C70 140 120 150 160 136 S250 140 300 150" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/>`
+  }[k]||"";
+  return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s2}"/><stop offset="1" stop-color="${s1}"/></linearGradient></defs>
+   <rect width="300" height="200" fill="url(#${g})"/><circle cx="232" cy="52" r="22" fill="#FFF3C4"/><circle cx="232" cy="52" r="34" fill="#FFF3C4" opacity=".35"/>${hills}${extra}</svg>`;
+}
+const BRIEF={"d1": {"see": ["雲海保線所｜能高越嶺道 4.5K 的日式保線所，午餐休息點。", "天池山莊｜傍晚往東看卡賀爾山與能高主峰，明天要走的稜線。"], "care": ["3K+200、6K、10K（大崩壁）易落石：快速通過、隊員拉開間距、不在崩塌段休息。", "埔里 7-11 是最後補給；天池山莊不供餐，五天的糧食自己背。", "第一天海拔上到 2,860 m，配速放慢、多喝水。"]}, "d2": {"see": ["光被八表｜能高越嶺紀念碑，南投、花蓮縣界，看日出後的奇萊南峰、南華山方向。", "能高山主峰｜3,262 m，日治時期與玉山、雪山並稱台灣三大高山。", "台灣池、大陸池｜稜線上的兩座高山池，台灣池形狀像台灣。"], "care": ["卡賀爾山之後全是無遮蔽草原稜線，午後起霧或雷雨要加快。", "大陸池取水要右切下切約 10 分鐘，趁天亮去。", "明天 03:30 出發，晚餐後早點睡、頭燈電池換新。"]}, "d3": {"see": ["能高南峰｜3,349 m，全程最高點，07:20 前後天已亮，往北回望能高主峰。", "光頭山｜山頂開闊，往南看得到白石山、安東軍山。", "白石池｜高山湖泊，可迫降的營地。"], "care": ["全程最長：15 km、12 小時半，03:30 出發。", "04:29 垂直岩壁拉繩還在天黑前（日出約 05:50）；光頭山之後下地形也要拉繩。", "13:30 還沒離開白石池，就在白石池迫降。", "萬里池前一段陡下，膝蓋與雙杖。"]}, "d4": {"see": ["萬里池｜清晨的高山湖，常見水鹿。", "屯鹿池｜依偎山林的湖，湖面倒映天空。", "安東軍山｜3,068 m，最後一座百岳。"], "care": ["三岔路以下一路陡下約 900 m，需過溪；下雨時溪水會暴漲。", "第一獵寮之後溪溝路段濕滑，岩石長青苔。", "第二獵寮很潮濕，帳篷與睡袋防潮。"]}, "d5": {"see": ["萬大南溪｜沿溪而行的溪谷路段。", "奧萬大吊橋｜過橋就進森林遊樂區，下山後埔里慶功。"], "care": ["萬大南溪多次過溪：雨後水急不涉溪，退回或待援，不改走溪床。", "大崩壁段快速通過。", "三個越嶺點小上下，最後一天不要輕忽。", "回程高鐵訂 18:30 以後較保險。"]}};
+function bl(s){const k=s.indexOf("｜");return k<0?s:`<b>${s.slice(0,k)}</b>｜${s.slice(k+1)}`}
+const WATER={"d1": ["雲海保線所｜水龍頭。", "天池山莊｜山泉、山屋水龍頭。"], "d2": ["天池山莊｜出發前背足當日行動水（稜線上沒有可靠水源）。", "大陸池營地｜右切而下約 10 分鐘，馬海濮溪源頭活水。"], "d3": ["大陸池｜03:30 出發前背足水。", "白石池營地｜白石妹池活水，在這裡補足到萬里池的水。", "萬里池營地｜行程表未列水源，以白石池背上來的水為主。"], "d4": ["屯鹿池｜屯鹿妹池旁小溪流。", "第一合流點（第一獵寮）｜溪溝活水。", "第二獵寮營地｜溪溝活水。"], "d5": ["第二獵寮營地｜溪溝活水。", "金杏真路岔路口之後｜溪流活水，沿溪多處可補。"]},SIG={"d1": ["能高越嶺道｜南投分署：最後可通訊點約在步道 10K；回報時離開大崩壁區域。", "天池山莊｜2026 年中曾報基地台遭雷擊與大雨毀損，出發前確認是否修復。"], "d2": ["稜線高點｜卡賀爾山、能高主峰較有機會收到中華電信；大陸池營地不一定有訊號。"], "d3": ["能高南峰、光頭山、白石山｜高點較有機會；萬里池營地不一定有訊號，傍晚前在高點先回報。"], "d4": ["安東軍山｜最後一個稜線高點，在這裡跟留守人回報；下到獵寮後多半沒有訊號。"], "d5": ["奧萬大森林遊樂區｜出山後回報留守人、聯絡接駁。", "溪谷段多半沒有訊號。"]};
+
+let SKU=0;
+function skRng(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function skWob(pts,r,amp){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[x,y]=pts[i],[px,py]=pts[i-1];d+=` Q${((px+x)/2+(r()-.5)*amp).toFixed(1)},${((py+y)/2+(r()-.5)*amp).toFixed(1)} ${x},${y}`}return d}
+function sketch(id,small){
+  const u=++SKU, r=skRng(97+u*13), F=`url(#cr${u})`, H=`url(#ht${u})`;
+  const P={ink:"#6B5B73",paper:"#FBF6EC"};
+  const sky=(a,b,c)=>`<linearGradient id="sk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c||b}"/></linearGradient>`;
+  const ridge=(pts,fill,line,op=1)=>{const p=skWob(pts,r,10);return `<path d="${p} L330,190 L-10,190 Z" fill="${fill}" opacity="${op}" filter="${F}"/><path d="${p} L330,190 L-10,190 Z" fill="${H}" opacity=".5"/><path d="${p}" fill="none" stroke="${line||P.ink}" stroke-width="1.4" stroke-linecap="round" opacity=".55" filter="${F}"/>`};
+  const sun=(x,y,rad,c="#F8D77E",rays=true)=>`<g filter="${F}"><circle cx="${x}" cy="${y}" r="${rad+9}" fill="${c}" opacity=".28"/><circle cx="${x}" cy="${y}" r="${rad}" fill="${c}"/>${rays?Array.from({length:9},(_,i)=>{const a=Math.PI*(1+i/8),x1=x+Math.cos(a)*(rad+6),y1=y+Math.sin(a)*(rad+6),x2=x+Math.cos(a)*(rad+15),y2=y+Math.sin(a)*(rad+15);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E9A86B" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`}).join(""):""}</g>`;
+  const cloud=(x,y,s=1,c="#fff")=>`<g filter="${F}" opacity=".92"><ellipse cx="${x}" cy="${y}" rx="${18*s}" ry="${7*s}" fill="${c}"/><circle cx="${x-7*s}" cy="${y-5*s}" r="${7*s}" fill="${c}"/><circle cx="${x+5*s}" cy="${y-7*s}" r="${9*s}" fill="${c}"/></g>`;
+  const sea=(y,c="#fff")=>`<g filter="${F}">${Array.from({length:12},(_,i)=>`<circle cx="${i*30-5+r()*10}" cy="${y+r()*6}" r="${14+r()*8}" fill="${c}" opacity=".95"/>`).join("")}<rect x="-10" y="${y+4}" width="340" height="40" fill="${c}"/></g>`;
+  const hut=(x,y,s=1,roof="#E39B97")=>`<g filter="${F}" transform="translate(${x},${y}) scale(${s})"><rect x="-13" y="-10" width="26" height="14" fill="#F4E6CF" stroke="${P.ink}" stroke-width="1.1" opacity=".95"/><path d="M-17,-9 L0,-22 L17,-9 Z" fill="${roof}" stroke="${P.ink}" stroke-width="1.1"/><rect x="-3" y="-4" width="6" height="8" fill="#B98F74"/></g>`;
+  const lake=(x,y,rx,ry,c="#A9D3E5")=>`<g filter="${F}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>${[0,1,2].map(i=>`<line x1="${x-rx*.5+i*8}" y1="${y-ry*.2+i*3}" x2="${x-rx*.1+i*10}" y2="${y-ry*.2+i*3}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>`).join("")}</g>`;
+  const tree=(x,y,s=1,c="#9CC5A1")=>`<g filter="${F}"><path d="M${x},${y-22*s} L${x-8*s},${y} L${x+8*s},${y} Z" fill="${c}" stroke="${P.ink}" stroke-width=".9" opacity=".9"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y+5*s}" stroke="${P.ink}" stroke-width="1.2"/></g>`;
+  const grass=(y0,n,c="#8FB48A")=>`<g stroke="${c}" stroke-width="1.2" stroke-linecap="round" opacity=".75" filter="${F}">${Array.from({length:n},()=>{const x=r()*320,y=y0+r()*(180-y0);return `<path d="M${x.toFixed(0)},${y.toFixed(0)} q2,-6 ${(r()*4-1).toFixed(1)},-10"/>`}).join("")}</g>`;
+  const birds=(x,y)=>`<g fill="none" stroke="${P.ink}" stroke-width="1.1" stroke-linecap="round" opacity=".6"><path d="M${x},${y} q4,-4 8,0 q4,-4 8,0"/><path d="M${x+22},${y-8} q3,-3 6,0 q3,-3 6,0"/></g>`;
+  const hiker=(x,y,c="#7A6C86")=>`<g transform="translate(${x},${y})" fill="${c}" opacity=".85"><circle cx="0" cy="-15" r="2.6"/><path d="M-3,-12 L3,-12 L4,-3 L2,6 L0,6 L0,-1 L-1,6 L-3,6 L-4,-3 Z"/><rect x="-7" y="-12" width="5" height="9" rx="2" fill="#D9A07F"/></g>`;
+  const steam=(x,y)=>`<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85" filter="${F}">${[0,10,20].map(i=>`<path d="M${x+i},${y} q-5,-8 0,-14 q5,-6 0,-14"/>`).join("")}</g>`;
+  const fir=(x,y,h=26,c="#6F9C8C")=>`<g filter="${F}"><path d="M${x},${y-h} L${x-3},${y-h*.72} L${x-1.5},${y-h*.72} L${x-5.5},${y-h*.45} L${x-2.5},${y-h*.45} L${x-7.5},${y-h*.15} L${x+7.5},${y-h*.15} L${x+2.5},${y-h*.45} L${x+5.5},${y-h*.45} L${x+1.5},${y-h*.72} L${x+3},${y-h*.72} Z" fill="${c}" stroke="${P.ink}" stroke-width=".7" opacity=".92"/><line x1="${x}" y1="${y-h*.15}" x2="${x}" y2="${y}" stroke="${P.ink}" stroke-width="1"/></g>`;
+  const forest=(x0,x1,y,n,h=22,c="#6F9C8C")=>Array.from({length:n},(_,i)=>fir(x0+(x1-x0)*i/(n-1)+(r()-.5)*6,y+(r()-.5)*6,h*(.75+r()*.5),c)).join("");
+  const bamboo=(y0,n,c="#C9A45F")=>`<g stroke="${c}" stroke-width="1.1" stroke-linecap="round" opacity=".7" filter="${F}">${Array.from({length:n},()=>{const x=r()*320,y=y0+r()*(180-y0);return `<path d="M${x.toFixed(0)},${y.toFixed(0)} l${(r()*3-1.5).toFixed(1)},-7"/>`}).join("")}</g>`;
+  const stoneHut=(x,y,s=1,roof="#8EA39C")=>`<g filter="${F}" transform="translate(${x},${y}) scale(${s})"><rect x="-18" y="-11" width="36" height="15" fill="#D6CFC6" stroke="${P.ink}" stroke-width="1"/>${[-12,-4,4,12].map(i=>`<line x1="${i}" y1="-11" x2="${i}" y2="4" stroke="#B9B0A6" stroke-width=".8"/>`).join("")}<path d="M-21,-10 L0,-21 L21,-10 Z" fill="${roof}" stroke="${P.ink}" stroke-width="1"/><rect x="-3" y="-5" width="6" height="9" fill="#9C8370"/></g>`;
+  const alpen=(pts,fill,glow)=>ridge(pts,fill)+`<path d="${skWob(pts.slice(1,-1),r,4)}" fill="none" stroke="${glow}" stroke-width="3" opacity=".55" filter="${F}"/>`;
+  const lab=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-family:'LXGW WenKai TC',serif" font-size="9" fill="${P.ink}" opacity=".7">${t}</text>`;
+  const S={
+   d1:[sky("#BFDDF0","#FCEBD9"),cloud(70,34,1),cloud(250,30,.8),birds(150,40),
+       ridge([[0,84],[60,66],[120,74],[190,50],[250,62],[330,56]],"#B9B3D6"),
+       sea(96,"#FFFFFF"),
+       ridge([[0,132],[70,112],[150,120],[230,104],[330,116]],"#9FC0AE"),
+       forest(0,120,138,8,26,"#6F9C8C"),forest(200,320,134,7,24,"#7FA392"),
+       ridge([[0,170],[80,154],[170,160],[250,150],[330,158]],"#D9BF7F"),
+       hut(212,150,1.05,"#C98F7A"),stoneHut(96,156,.9),hiker(150,150),
+       lab(96,136,"雲海保線所"),lab(212,124,"天池山莊")],
+   d2:[sky("#BFDDF0","#FCEDD6"),sun(282,36,10),cloud(110,30,.8),
+       ridge([[0,96],[50,72],[90,40],[112,34],[132,46],[170,70],[220,58],[262,44],[290,56],[330,70]],"#B8AFCF"),
+       lab(112,26,"卡賀爾山"),lab(262,36,"能高主峰"),
+       ridge([[0,132],[80,116],[160,124],[240,110],[330,120]],"#DCC88F"),
+       bamboo(118,90,"#B89452"),
+       `<g filter="${F}"><rect x="44" y="122" width="8" height="20" fill="#E7E2D6" stroke="${P.ink}" stroke-width="1"/><path d="M42,122 L54,122 L48,114 Z" fill="#E7E2D6" stroke="${P.ink}" stroke-width="1"/></g>`,lab(48,108,"光被八表"),
+       lake(222,154,40,9,"#A3CFE0"),lab(222,174,"大陸池"),hiker(120,130),hiker(140,132,"#8C7E99")],
+   d3:[sky("#C9BCE6","#F9D4BE","#FDEFDA"),sun(52,70,11),
+       alpen([[0,96],[50,70],[88,40],[104,30],[122,44],[170,72],[220,60],[250,50],[280,62],[330,78]],"#C3B5DE","#F5B7A3"),
+       lab(104,22,"能高南峰"),lab(250,42,"光頭山"),
+       ridge([[0,132],[90,118],[180,126],[260,114],[330,124]],"#D8C48C"),
+       forest(240,320,140,5,22,"#7FA392"),
+       lake(150,152,62,12,"#9FCBDC"),lab(150,176,"白石池"),bamboo(132,50,"#B89452")],
+   d4:[sky("#BFDDF0","#FBEEDB"),cloud(70,40,.9),cloud(250,30,.7),
+       ridge([[0,92],[70,74],[120,56],[150,44],[176,56],[230,76],[330,84]],"#B8AFCF"),
+       lab(150,36,"安東軍山"),
+       forest(0,110,118,7,26),forest(200,320,116,7,26),
+       ridge([[0,146],[90,128],[230,128],[330,146]],"#DCC78F"),
+       lake(160,146,78,14,"#9FCBDC"),lab(160,174,"屯鹿池"),
+       `<g filter="${F}" fill="#8C6E58" opacity=".8"><ellipse cx="236" cy="132" rx="7" ry="4"/><rect x="231" y="134" width="1.6" height="7"/><rect x="240" y="134" width="1.6" height="7"/><path d="M242,128 l3,-6 M244,128 l5,-4" stroke="#8C6E58" stroke-width="1.2" fill="none"/></g>`],
+   d5:[sky("#BFDDF0","#FBF0DD"),sun(270,38,10),cloud(90,32,.8),
+       ridge([[0,70],[60,50],[120,62],[190,40],[260,58],[330,50]],"#B9C6E0"),
+       forest(0,320,104,14,30,"#6F9C8C"),
+       ridge([[0,130],[60,118],[160,124],[260,112],[330,122]],"#8FB49A"),
+       `<g filter="${F}"><path d="M0,168 C70,150 130,176 200,158 S290,150 330,160 L330,190 L-10,190 Z" fill="#A9D3E5"/>${[0,1,2].map(i=>`<path d="M${40+i*90},${166-i*4} q12,-4 24,0" stroke="#fff" stroke-width="1.6" fill="none"/>`).join("")}</g>`,
+       `<g filter="${F}" fill="none" stroke="${P.ink}" stroke-width="1.2" opacity=".75"><path d="M40,128 Q160,150 280,128"/><line x1="40" y1="128" x2="40" y2="112"/><line x1="280" y1="128" x2="280" y2="112"/><path d="M40,112 Q160,136 280,112" opacity=".5"/>${Array.from({length:12},(_,i)=>{const x=60+i*18,y=128+Math.sin(Math.PI*(x-40)/240)*22*.9;return `<line x1="${x}" y1="${y-14}" x2="${x}" y2="${y}"/>`}).join("")}</g>`,
+       lab(160,104,"奧萬大吊橋"),hiker(120,142)],
+  };
+  const cap={d1:"雲海保線所・天池山莊",d2:"光被八表・卡賀爾山・大陸池",d3:"能高南峰日出・白石池",d4:"屯鹿池・安東軍山",d5:"萬大南溪・奧萬大吊橋"}[id];
+  return `<svg class="sk${small?" sm":""}" viewBox="0 0 320 180" role="img" aria-label="${cap} 粉彩插圖"><defs>
+<filter id="cr${u}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${u}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${u+5}" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+<pattern id="ht${u}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-width="1.2" opacity=".55"/></pattern>${S[id][0]}</defs>
+<rect width="320" height="180" fill="url(#sk${u})" filter="${F}"/>${S[id].slice(1).join("")}
+${small?"":`<text x="14" y="170" style="font-family:'LXGW WenKai TC',serif" font-size="12" fill="${P.ink}" opacity=".85">${cap}</text>`}</svg>`;
+}
+function brief(d){const b=BRIEF[d.id];return `<aside class="brief">${sketch(d.id)}<h3>今日概要</h3><h4 class="see">☀ 好看的</h4><ul>${b.see.map(x=>`<li>${bl(x)}</li>`).join("")}</ul><h4 class="care">⚠ 小心注意</h4><ul>${b.care.map(x=>`<li>${x}</li>`).join("")}</ul><h4 class="water">💧 水源</h4><ul>${WATER[d.id].map(x=>`<li>${bl(x)}</li>`).join("")}</ul><h4 class="sig">📶 訊號</h4><ul>${SIG[d.id].map(x=>`<li>${bl(x)}</li>`).join("")}</ul></aside>`}
+function shot(d,i,cls,rot){const s=d.sights[i];
+  return `<figure class="pol ${cls||""}" style="--r:${rot||0}deg"><div class="ph">${scene(s.k,d.id,i)}<img src="photos/${d.id}-${i+1}.jpg" alt="${s.t}" loading="lazy" onerror="this.remove()"><span class="tag">照片待補</span></div><figcaption><b>${s.t}</b><span>${s.s}</span></figcaption></figure>`;}
+const NS="http://www.w3.org/2000/svg";
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const fmt=n=>Number(n).toLocaleString("en-US");
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let CUM=[];{let c=0;DAYS.filter(d=>d.pts).forEach(d=>{CUM.push({d,x0:c,x1:c+d.len,pts:d.pts.map(p=>[c+p[0],p[1]]),marks:d.marks.map(m=>[c+m[0],m[1],m[2]])});c+=d.len;});}
+function eleAt(pts,x){let b=pts[0];for(const p of pts){if(Math.abs(p[0]-x)<Math.abs(b[0]-x))b=p;}return b[1];}
+function drawProfile(svg,day,hl){
+  const ink=css("--ink"),muted=css("--muted"),card=css("--card"),line=css("--line");
+  const cw=svg.parentElement.clientWidth||900,small=cw<560;
+  const W=small?520:Math.min(1100,cw),m={l:small?40:52,r:small?14:22,t:small?34:42,b:small?30:34},H=day?(small?230:270):(small?210:260);
+  const segs=day?[{d:day,x0:0,x1:day.len,pts:day.pts,marks:day.marks}]:CUM;
+  const ys=segs.flatMap(s=>s.pts.map(p=>p[1]));
+  const xmax=segs[segs.length-1].x1,ylo=Math.floor((Math.min(...ys)-100)/500)*500,yhi=Math.ceil((Math.max(...ys)+100)/500)*500;
+  const X=v=>m.l+v/xmax*(W-m.l-m.r),Y=v=>m.t+(1-(v-ylo)/(yhi-ylo))*(H-m.t-m.b),base=H-m.b;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";
+  for(let a=ylo;a<=yhi;a+=500){mk("line",{x1:m.l,x2:W-m.r,y1:Y(a),y2:Y(a),stroke:line,"stroke-dasharray":"2 5"},svg);
+    const t=mk("text",{x:m.l-6,y:Y(a)+4,"text-anchor":"end","font-size":small?10:11,fill:muted},svg);t.textContent=fmt(a);}
+  const kstep=day?(xmax>12?4:2):10;
+  for(let k=0;k<=xmax+0.01;k+=kstep){const t=mk("text",{x:X(k),y:H-(day?10:20),"text-anchor":"middle","font-size":10,fill:muted},svg);t.textContent=k+(k===0?"":"")+(day&&k===0?" km":"");}
+  if(!day){const t=mk("text",{x:W-m.r,y:H-20,"text-anchor":"end","font-size":10,fill:muted},svg);t.textContent="km";}
+  segs.forEach(s=>{
+    const on=!hl||hl===s.d.id,c=C[s.d.id];
+    const dstr=s.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+    mk("path",{d:dstr+` L${X(s.pts[s.pts.length-1][0])} ${base} L${X(s.pts[0][0])} ${base} Z`,fill:c,opacity:on?.18:.05},svg);
+    mk("path",{d:dstr,fill:"none",stroke:on?c:line,"stroke-width":on?2.6:1.8,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
+    if(!day){const hit=mk("rect",{x:X(s.x0),y:0,width:X(s.x1)-X(s.x0),height:H,fill:"transparent",style:"cursor:pointer"},svg);
+      const tt=mk("title",{},hit);tt.textContent=`D${s.d.n} ${s.d.short}`;hit.addEventListener("click",()=>go(s.d.id));
+      hit.addEventListener("mouseenter",()=>{homeHL=s.d.id;drawHome();});hit.addEventListener("mouseleave",()=>{homeHL=null;drawHome();});
+      const lab=mk("text",{x:(X(s.x0)+X(s.x1))/2,y:H-6,"text-anchor":"middle","font-size":small?10:11,"font-weight":700,fill:on?C[s.d.id]:muted},svg);lab.textContent="D"+s.d.n;}
+  });
+  const top=segs.flatMap(s=>s.marks.map(mm=>[mm[0],eleAt(s.pts,mm[0]),mm[1],mm[2],s])).reduce((a,b)=>b[1]>a[1]?b:a);
+  segs.forEach(s=>{const on=!hl||hl===s.d.id;s.marks.forEach(mm=>{const e=eleAt(s.pts,mm[0]);
+    mk("circle",{cx:X(mm[0]),cy:Y(e),r:mm[1]===top[2]&&mm[0]===top[0]?4.5:3,fill:mm[0]===top[0]?"#C2802B":card,stroke:on?C[s.d.id]:line,"stroke-width":2},svg);});});
+  if(day){const boxes=[],xs2=[];const free=(x,y,w,h)=>{if(x<2||x+w>W-2||y<2||y+h>H-2)return false;
+      for(const b of boxes){if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;}boxes.push([x,y,w,h]);return true;};
+    day.marks.forEach((mm,i)=>{const e=eleAt(day.pts,mm[0]);
+      const txt=mm[2]?`${mm[1]} ${mm[2]}`:mm[1],fs=small?9.5:10.5,w=txt.length*fs*.92;
+      const anchor=i===0?"start":i===day.marks.length-1&&mm[0]>day.len-0.5?"end":"middle";
+      for(const dy of [-12,18,-26,30,-40]){const bx=X(mm[0])-(anchor==="middle"?w/2:anchor==="end"?w:0),by=Y(e)+dy-(dy<0?fs:0);
+        if(free(bx,by,w,fs+3)){const t=mk("text",{x:X(mm[0]),y:Y(e)+dy,"text-anchor":anchor,"font-size":fs,"font-weight":700,fill:ink,
+          "paint-order":"stroke",stroke:card,"stroke-width":3.5,"stroke-linejoin":"round"},svg);t.textContent=txt;break;}}});}
+  else{const t=mk("text",{x:X(top[0]),y:Y(top[1])-10,"text-anchor":"middle","font-size":11,"font-weight":700,fill:ink},svg);t.textContent=`${top[2]} ${top[3]} m`;}
+}
+let homeHL=null;
+function drawHome(){drawProfile(document.getElementById("prof"),null,homeHL);drawRoute(document.getElementById("rmap"),homeHL);
+  document.querySelectorAll("#daykey button").forEach(b=>b.classList.toggle("dim",!!homeHL&&b.dataset.go!==homeHL));}
+
+const RN={yt:[.03,.16,"雲天宮"],yh:[.15,.06,"雲海保線所"],sy:[.29,.14,"松原"],tc:[.44,.06,"天池山莊"],gb:[.60,.04,"光被八表"],kh:[.70,.16,"卡賀爾山"],ng:[.80,.08,"能高主峰"],
+ dl:[.92,.26,"大陸池"],nn:[.96,.44,"能高南峰"],gt:[.86,.56,"光頭山"],bs:[.74,.50,"白石池"],bm:[.66,.62,"白石山"],wl:[.56,.56,"萬里池"],td:[.46,.66,"屯鹿池"],
+ aj:[.36,.74,"三岔路"],ad:[.40,.54,"安東軍山"],lr:[.26,.92,"第二獵寮"],nx:[.14,.82,"萬大南溪"],ow:[.03,.94,"奧萬大"]};
+const RE=[{d:"d1",p:["yt","yh","sy","tc"]},{d:"d2",p:["tc","gb","kh","ng","dl"]},{d:"d3",p:["dl","nn","gt","bs","bm","wl"]},
+ {d:"d4",p:["wl","td","aj"]},{d:"d4",p:["aj","ad"],two:1},{d:"d4",p:["aj","lr"]},{d:"d5",p:["lr","nx","ow"]}];
+function curve(pts){if(pts.length<3)return "M"+pts.map(p=>p.join(" ")).join(" L");
+  let d="M"+pts[0][0]+" "+pts[0][1];
+  for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`;}
+  return d;}
+function drawRoute(svg,hl){
+  const ink=css("--ink"),card=css("--card"),line=css("--line");
+  const cw=svg.parentElement.clientWidth||900,small=cw<560;
+  const W=small?520:Math.min(1000,cw),H=Math.round(W*(small?.62:.46));
+  const pad={l:small?44:60,r:small?44:70,t:small?28:34,b:small?30:36};
+  const X=f=>pad.l+f*(W-pad.l-pad.r),Y=f=>pad.t+f*(H-pad.t-pad.b);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";
+  const off=(pts,o)=>pts.map((q,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
+    let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;return [q[0]-dy/L*o,q[1]+dx/L*o];});
+  RE.forEach(e=>{const on=!hl||hl===e.d,c=on?C[e.d]:line,w=on?(hl?9:7):5;
+    const base=e.p.map(k=>[X(RN[k][0]),Y(RN[k][1])]);
+    (e.two?[off(base,4.5),off(base,-4.5)]:[base]).forEach(pp=>{const g=mk("path",{d:curve(pp),fill:"none",stroke:c,"stroke-width":w,"stroke-dasharray":e.opt?"10 7":"none","stroke-linecap":"round","stroke-linejoin":"round"},svg);
+      if(!hl){g.style.cursor="pointer";g.addEventListener("click",()=>go(e.d));
+        g.addEventListener("mouseenter",()=>{homeHL=e.d;drawHome();});g.addEventListener("mouseleave",()=>{homeHL=null;drawHome();});
+        const t=mk("title",{},g);const dd=DAYS.find(x=>x.id===e.d);t.textContent=`D${dd.n} ${dd.short}`;}});});
+  Object.entries(RN).forEach(([k,[fx,fy,name]])=>{const x=X(fx),y=Y(fy);
+    mk("circle",{cx:x,cy:y,r:small?6:7,fill:card,stroke:ink,"stroke-width":2.4},svg);
+    const up=fy<.5;
+    const t=mk("text",{x,y:up?y-14:y+22,"text-anchor":fx>.9?"end":fx<.1?"start":"middle","font-size":small?12:14,"font-weight":700,fill:ink,
+      "paint-order":"stroke",stroke:card,"stroke-width":4,"stroke-linejoin":"round","font-family":"Noto Serif TC, serif"},svg);t.textContent=name;});
+}
+
+document.getElementById("kpi").innerHTML=[
+ ["62.8 km","五天總里程（行程表）"],
+ ["1 山屋＋3 營地","天池山莊；大陸池、萬里池、第二獵寮紮營"],
+ ["3,349 m","最高點：能高南峰（D3）"],
+ ["5 座百岳","能高山主峰、能高南峰、光頭山、白石山、安東軍山"]
+].map(([b,s])=>`<div><b class="num">${b}</b><small>${s}</small></div>`).join("");
+document.getElementById("strip").innerHTML=DAYS.map(d=>{const b=BRIEF[d.id];return `<div class="bcard" data-go="${d.id}" style="--c:${C[d.id]}">${sketch(d.id,1)}<span class="dl">D${d.n}｜${d.date}（${d.dow}）</span><b>${d.short}</b><p class="s">☀ ${bl(b.see[0])}</p><p class="w">⚠ ${b.care[0]}</p></div>`}).join("");
+document.getElementById("daykey").innerHTML=DAYS.map(d=>`<button data-go="${d.id}" style="--c:${C[d.id]}"><i></i><b>D${d.n} ${d.date}</b><span>${DAYLINE[d.id]}</span></button>`).join("");
+document.getElementById("daycards").innerHTML=DAYS.map(d=>`<button class="dcard" data-go="${d.id}" style="--c:${C[d.id]}">
+  <span class="hd"><span class="chip" style="background:${C[d.id]}">D${d.n}</span><b class="num">${d.date}（${d.dow}）</b></span>
+  <span class="rt">${d.title}</span><span class="st">${d.stats[0][1]}</span>${SEG[d.id]?`<span class="st num">${SEG[d.id].tot}</span>`:""}
+  <span class="stay">宿：${d.stay[0]}</span></button>`).join("");
+document.getElementById("srclist").innerHTML=SRCLIST.map(([t,u,k])=>u?`<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a><small>${k}</small></li>`:`<li>${t}<small>${k}</small></li>`).join("");
+const tl=document.getElementById("tl");
+tl.innerHTML=DAYS.map(d=>`<button class="node" data-go="${d.id}"><span class="chip" style="background:${C[d.id]}">D${d.n}</span><span><b class="num">${d.date}（${d.dow}）</b><small>${d.short}</small></span></button>`).join("");
+
+const panel=(h,body,cls="",tag="")=>`<section class="panel ${cls}"><h3>${h}${tag?`<span class="tagi">${tag}</span>`:""}</h3>${body}</section>`;
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+let cur="d1",view="home";
+function renderDay(){
+  const i=DAYS.findIndex(d=>d.id===cur),d=DAYS[i],pv=DAYS[i-1],nx=DAYS[i+1];
+  const stats=`<dl class="stats num">${d.stats.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${SEG[d.id]?`<p class="dtot num"><span>全日</span>${SEG[d.id].tot.replace(/｜/g,"<i>｜</i>")}</p>`:""}`;
+  const sg=(SEG[d.id]||{}).segs||[];
+  const times=`<ol class="times">${d.tl.map((r,i)=>{const [t,name,alt,min,vid,rem,peak]=r;
+    const segs=[min?`路程 ${min}`:null,vid?vid:null].filter(Boolean);
+    return `<li><time class="num">${t}</time><span class="mk ${peak?"peak":""}"></span><span><b>${name}${alt?` <span class="alt num">${alt}</span>`:""}</b>
+      ${segs.length||sg[i]?`<span class="segs">${segs.map(x=>`<span>${x}</span>`).join("")}${sg[i]?`<span class="g num">${sg[i]}</span>`:""}</span>`:""}${rem?`<span class="rem">${rem}</span>`:""}</span></li>`;}).join("")}</ol>`;
+  const verify=panel("查證補充",`<ul>${d.verify.map(v=>`<li>${v[0]}${v.slice(1).map(u=>` <a class="src" href="${u}" target="_blank" rel="noopener">↗ 來源</a>`).join("")}</li>`).join("")}</ul>`,"verify","行程表與公開資料");
+  document.getElementById("day").innerHTML=`<div class="fade">
+    <div class="dtop">
+      <div>
+        <div class="dhead"><span class="chip lg" style="background:${C[d.id]}">D${d.n}</span>
+          <div><p class="when num">2027/${d.date}（${d.dow}）｜五天四夜</p><h2>${d.title}</h2></div></div>
+        <p class="lead">${d.lead}</p>
+        ${stats}
+        ${d.pts?`<div class="dprof"><h3>高度與里程</h3><div class="mini"><svg id="dayprof" role="img" aria-label="當日高度與里程剖面"></svg></div><p class="note" style="margin-top:4px">橫軸是里程（km），縱軸是海拔（m）；高度取自 GPX，並以行程表各點海拔校正；每日里程照行程表。</p></div>`:""}
+      </div>
+      ${brief(d)}
+    </div>
+    <div class="dgrid">
+      <div class="stack">
+        ${panel("時間與路線",`<p class="note" style="margin:0 0 6px">左欄時刻照隊伍行程表（含休息與用餐）。每站下方是這一段的路程時間、距離與爬升／下降（GPX 高度，依行程表海拔校正），💧 是水源。</p>${times}`)}
+      </div>
+      <div class="stack">
+        ${panel("撤退與判斷",`<p style="margin:0">${d.gate}</p>`,"gate","出發前定好")}
+        ${panel("今晚停留",`<p style="margin:0"><b>${d.stay[0]}</b><br>${d.stay[1]}</p>`,"stay")}
+        ${verify}
+      </div>
+    </div>
+    <nav class="pager">
+      <button ${pv?"":"disabled"} data-go="${pv?pv.id:""}"><small>上一天</small>D${pv?pv.n:""} <span class="pn">${pv?pv.short:""}</span></button>
+      <button class="next" ${nx?"":"disabled"} data-go="${nx?nx.id:""}"><small>下一天</small>D${nx?nx.n:""} <span class="pn">${nx?nx.short:""}</span></button>
+    </nav></div>`;
+  if(d.pts)drawProfile(document.getElementById("dayprof"),d);
+  bind(document.getElementById("day"));
+}
+function show(v){view=v;["home","day","prep"].forEach(n=>document.getElementById("v-"+n).classList.toggle("on",n===v));
+  document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));
+  tl.querySelectorAll(".node").forEach(n=>{const on=v==="day"&&n.dataset.go===cur;n.setAttribute("aria-current",on);
+    if(on)tl.scrollTo({left:n.offsetLeft-tl.clientWidth/2+n.clientWidth/2,behavior:"smooth"});});
+  if(v==="home")requestAnimationFrame(drawHome);}
+function go(id){if(id==="home"||id==="prep"){history.replaceState(null,"","#"+id);show(id);window.scrollTo({top:0});return;}
+  if(!DAYS.some(d=>d.id===id))return;cur=id;history.replaceState(null,"","#"+id);show("day");renderDay();window.scrollTo({top:0,behavior:"smooth"});}
+function bind(root){root.querySelectorAll("[data-go]").forEach(b=>{if(b.dataset.go)b.onclick=()=>go(b.dataset.go);});
+  root.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));}
+bind(document);
+document.addEventListener("keydown",e=>{if(view!=="day")return;const i=DAYS.findIndex(d=>d.id===cur);
+  if(e.key==="ArrowRight"&&DAYS[i+1])go(DAYS[i+1].id);if(e.key==="ArrowLeft"&&DAYS[i-1])go(DAYS[i-1].id);});
+let sx=null,sy=null;const dv=document.getElementById("v-day");
+dv.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+dv.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const i=DAYS.findIndex(d=>d.id===cur),t=DAYS[i+(dx<0?1:-1)];if(t)go(t.id);}});
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==="home")drawHome();
+  if(view==="day"){const d=DAYS.find(x=>x.id===cur);if(d.pts)drawProfile(document.getElementById("dayprof"),d);}},150);});
+function route(){const h=(location.hash||"#home").slice(1);
+  if(DAYS.some(d=>d.id===h)){cur=h;show("day");renderDay();}else show(h==="prep"?"prep":"home");}
+window.addEventListener("hashchange",route);
+route();
+</script>
+
+</body>
+</html>
