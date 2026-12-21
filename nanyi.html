@@ -183,6 +183,8 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 .pp span{display:block;font-size:.9rem;color:var(--muted);line-height:1.5}
 .pp em{font-style:normal;display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--c)}
 @media (max-width:700px){.planpick{grid-template-columns:1fr}}
+body.nodays .top .tl{display:none}
+.tl2{margin:4px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
 .kvwrap .hero h1{font-size:clamp(1.8rem,3.4vw,2.8rem)}
 .hero .sword{color:var(--sun)}
 .hero .red{color:var(--alert)}
@@ -216,6 +218,7 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
       <img src="nanyi-kv.jpg?v=5" width="1800" height="520" alt="南一段主視覺：日出前的南一段稜線剖影，標出石山、三叉、小關山、海諾南山、關山；標語「只要有心 人人是男一」，方案一逆走 2/24–2/28、方案二順走 2/27–3/3">
     </figure>
     <div class="planpick" id="planpick" role="tablist" aria-label="選擇方案"></div>
+    <nav class="tl tl2" id="tl2" aria-label="這個方案的每一天"></nav>
     <div class="hero">
       <p class="kicker">南一段五天四夜，兩個方案，<span class="red">招募中</span></p>
       <p class="quote">不是每個人都能走這一段，<br>但只要有心，人人都能成為自己的男一。</p>
@@ -2001,7 +2004,8 @@ function renderLists(){
   tl.innerHTML=PD().map(d=>`<button class="node" data-go="${d.id}"><span class="chip" style="background:${C[d.id]}">${d.chip||"D"+d.n}</span><span><b class="num">${d.date}（${d.dow}）</b><small>${d.short}</small></span></button>`).join("");
   buildCUM();
   document.querySelectorAll("#planpick [data-plan]").forEach(b=>b.onclick=()=>{PLAN=b.dataset.plan;renderLists();history.replaceState(null,"","#plan"+PLAN);requestAnimationFrame(drawHome);});
-  ["daykey","daycards","tl"].forEach(id=>bind(document.getElementById(id)));
+  document.getElementById("tl2").innerHTML=tl.innerHTML;
+  ["daykey","daycards","tl","tl2"].forEach(id=>bind(document.getElementById(id)));
   const g=document.querySelector('.cta [data-go]');if(g){g.dataset.go=PD()[0].id;g.textContent=`從 ${PD()[0].chip||"D"+PD()[0].n} 開始看`;}
 }
 const panel=(h,body,cls="",tag="")=>`<section class="panel ${cls}"><h3>${h}${tag?`<span class="tagi">${tag}</span>`:""}</h3>${body}</section>`;
@@ -2045,7 +2049,7 @@ function renderDay(){
   if(d.trk)drawProfile(document.getElementById("dayprof"),d);
   bind(document.getElementById("day"));
 }
-function show(v){view=v;["home","day","prep"].forEach(n=>document.getElementById("v-"+n).classList.toggle("on",n===v));
+function show(v){view=v;document.body.classList.toggle("nodays",v!=="day");["home","day","prep"].forEach(n=>document.getElementById("v-"+n).classList.toggle("on",n===v));
   document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));
   tl.querySelectorAll(".node").forEach(n=>{const on=v==="day"&&n.dataset.go===cur;n.setAttribute("aria-current",on);
     if(on)tl.scrollTo({left:n.offsetLeft-tl.clientWidth/2+n.clientWidth/2,behavior:"smooth"});});
