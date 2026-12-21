@@ -172,6 +172,8 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
   .node small{display:none}
 }
 .kvwrap{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:1000px){.kvwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px}.kvwrap .hero h1{font-size:clamp(2rem,3.6vw,3.2rem)}}
+@media (max-width:999px){.kv{max-width:640px;margin:0 auto}}
 .kv{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111}
 .kv img{display:block;width:100%;height:auto;aspect-ratio:1672/940;object-fit:cover}
 .hero .sword{color:var(--sun)}
