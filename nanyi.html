@@ -6,7 +6,7 @@
 <meta name="description" content="2027 南一段兩個方案：方案一逆走（2/23 住藤枝，2/24–2/28，藤枝進、關山、進涇橋出）；方案二順走（2/27–3/3，小關山林道神池進、藤枝出，不需 D0）。">
 <meta property="og:title" content="只要有心人人是男一｜南一段 2027 兩個方案">
 <meta property="og:description" content="2027 南一段兩個方案：方案一逆走（2/23 住藤枝，2/24–2/28，藤枝進、關山、進涇橋出）；方案二順走（2/27–3/3，小關山林道神池進、藤枝出，不需 D0）。">
-<meta property="og:image" content="https://vincenthsu1972.github.io/tmb-2027/nanyi-og.jpg?v=1">
+<meta property="og:image" content="https://vincenthsu1972.github.io/tmb-2027/nanyi-og.jpg?v=2">
 <title>2027 南一段手冊</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex,nofollow">
@@ -174,6 +174,15 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 .kvwrap{display:grid;grid-template-columns:1fr;gap:18px}
 .kv{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111}
 .kv img{display:block;width:100%;height:auto;aspect-ratio:1800/520;object-fit:cover}
+.planpick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 6px}
+.pp{display:block;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;color:var(--ink);font:inherit}
+.pp:hover{border-color:var(--c)}
+.pp[aria-selected="true"]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.pp small{display:block;font-weight:800;letter-spacing:.06em;color:var(--c)}
+.pp b{display:block;font-family:var(--serif);font-size:1.3rem;margin:2px 0 4px}
+.pp span{display:block;font-size:.9rem;color:var(--muted);line-height:1.5}
+.pp em{font-style:normal;display:inline-block;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--c)}
+@media (max-width:700px){.planpick{grid-template-columns:1fr}}
 .kvwrap .hero h1{font-size:clamp(1.8rem,3.4vw,2.8rem)}
 .hero .sword{color:var(--sun)}
 .hero .red{color:var(--alert)}
@@ -204,8 +213,9 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
   <section class="view gut" id="v-home">
     <div class="kvwrap">
     <figure class="kv">
-      <img src="nanyi-kv.jpg?v=4" width="1800" height="520" alt="南一段逆走主視覺：日出前的南一段稜線剖影，標出石山、三叉、小關山、海諾南山、關山；標語「只要有心 人人是男一」，2027/2/24–2/28 五天四夜，2/23 住藤枝、3/1 備用日">
+      <img src="nanyi-kv.jpg?v=5" width="1800" height="520" alt="南一段主視覺：日出前的南一段稜線剖影，標出石山、三叉、小關山、海諾南山、關山；標語「只要有心 人人是男一」，方案一逆走 2/24–2/28、方案二順走 2/27–3/3">
     </figure>
+    <div class="planpick" id="planpick" role="tablist" aria-label="選擇方案"></div>
     <div class="hero">
       <p class="kicker">南一段五天四夜，兩個方案，<span class="red">招募中</span></p>
       <p class="quote">不是每個人都能走這一段，<br>但只要有心，人人都能成為自己的男一。</p>
@@ -237,8 +247,8 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
       <article style="--c:#2F6B4F"><small>體力分配</small><strong>方案一 D5、方案二 D5 最長</strong><p>方案一 D5 04:00–15:40，要趕南橫 17:00 淨空。方案二 D2 輕裝來回海諾南山約 11.5 小時，D5 三叉到特生中心 04:00–16:09。方案二 D3 只到石洞營地，13:50 收工。</p></article>
     </div>
 
-    <h2 style="margin:34px 0 4px;font-size:1.5rem">兩個方案，一天一頁</h2>
-    <p class="sub">先是方案一（逆走，D0–D5），再是方案二（順走，順1–順5）。點卡片看當天的時刻、撤退判斷、影片提醒和水。</p>
+    <h2 style="margin:34px 0 4px;font-size:1.5rem">一天一頁</h2>
+    <p class="sub">顯示上方選取的方案。點卡片看當天的時刻、撤退判斷、影片提醒和水。</p>
     <div class="days" id="daycards"></div>
 
     <div class="cta">
@@ -1896,7 +1906,8 @@ const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const fmt=n=>Number(n).toLocaleString("en-US");
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-let CUM=[];{let c=0;DAYS.filter(d=>d.home!==false).forEach(d=>{CUM.push({d,x0:c,x1:c+d.len,pts:d.pts.map(p=>[c+p[0],p[1]]),marks:d.marks.map(m=>[c+m[0],m[1],m[2]])});c+=d.len;});}
+let PLAN="A",CUM=[];const PD=()=>DAYS.filter(d=>d.plan===PLAN);
+function buildCUM(){CUM=[];let c=0;PD().filter(d=>d.trk).forEach(d=>{CUM.push({d,x0:c,x1:c+d.len,pts:d.pts.map(p=>[c+p[0],p[1]]),marks:d.marks.map(m=>[c+m[0],m[1],m[2]])});c+=d.len;});}
 function eleAt(pts,x){let b=pts[0];for(const p of pts){if(Math.abs(p[0]-x)<Math.abs(b[0]-x))b=p;}return b[1];}
 function drawProfile(svg,day,hl){
   const ink=css("--ink"),muted=css("--muted"),card=css("--card"),line=css("--line");
@@ -1975,20 +1986,29 @@ document.getElementById("kpi").innerHTML=[
  ["3,668 m／3,295 m","最高點：關山（方案一）／卑南主山（方案二）"],
  ["4 座／3 座百岳","卑南、小關、海諾南；方案一多關山"]
 ].map(([b,s])=>`<div><b class="num">${b}</b><small>${s}</small></div>`).join("");
-document.getElementById("daykey").innerHTML=DAYS.map(d=>`<button data-go="${d.id}" style="--c:${C[d.id]}"><i></i><b>${d.chip||"D"+d.n} ${d.date}</b><span>${DAYLINE[d.id]}</span></button>`).join("");
-document.getElementById("daycards").innerHTML=DAYS.map(d=>`<button class="dcard" data-go="${d.id}" style="--c:${C[d.id]}">
-  <span class="hd"><span class="chip" style="background:${C[d.id]}">${d.chip||"D"+d.n}</span><b class="num">${d.date}（${d.dow}）</b></span>
-  <span class="rt">${d.title}</span><span class="st">${d.stats[0][1]}</span>${SEG[d.id]?`<span class="st num">GPX ${SEG[d.id].tot}</span>`:""}
-  <span class="stay">宿：${d.stay[0]}</span></button>`).join("");
 document.getElementById("srclist").innerHTML=SRCLIST.map(([t,u,k])=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`:`<span>${t}</span>`}<small>${k}</small></li>`).join("");
 const tl=document.getElementById("tl");
-tl.innerHTML=DAYS.map(d=>`<button class="node" data-go="${d.id}"><span class="chip" style="background:${C[d.id]}">${d.chip||"D"+d.n}</span><span><b class="num">${d.date}（${d.dow}）</b><small>${d.short}</small></span></button>`).join("");
 
+const PLANS={A:{c:"#6B4FA8",t:"方案一・逆走",s:"藤枝進 → 關山 → 進涇橋",d:"2/23 住藤枝，2/24–2/28 五天，3/1 備用",x:"4 座百岳（卑南、小關、海諾南、關山）｜請假 4 天"},
+ B:{c:"#1B6FA8",t:"方案二・順走",s:"小關山林道神池進 → 藤枝",d:"2/27–3/3 五天，不需 D0",x:"3 座百岳（小關、海諾南、卑南）｜請假 2 天"}};
+function renderLists(){
+  document.getElementById("planpick").innerHTML=Object.entries(PLANS).map(([k,p])=>`<button class="pp" role="tab" data-plan="${k}" aria-selected="${k===PLAN}" style="--c:${p.c}"><small>${p.t}</small><b>${p.s}</b><span>${p.d}</span><span>${p.x}</span><em>${k===PLAN?"▼ 下面是這個方案":"點選看這個方案"}</em></button>`).join("");
+  document.getElementById("daykey").innerHTML=PD().map(d=>`<button data-go="${d.id}" style="--c:${C[d.id]}"><i></i><b>${d.chip||"D"+d.n} ${d.date}</b><span>${DAYLINE[d.id]}</span></button>`).join("");
+  document.getElementById("daycards").innerHTML=PD().map(d=>`<button class="dcard" data-go="${d.id}" style="--c:${C[d.id]}">
+    <span class="hd"><span class="chip" style="background:${C[d.id]}">${d.chip||"D"+d.n}</span><b class="num">${d.date}（${d.dow}）</b></span>
+    <span class="rt">${d.title}</span><span class="st">${d.stats[0][1]}</span>${SEG[d.id]?`<span class="st num">GPX ${SEG[d.id].tot}</span>`:""}
+    <span class="stay">宿：${d.stay[0]}</span></button>`).join("");
+  tl.innerHTML=PD().map(d=>`<button class="node" data-go="${d.id}"><span class="chip" style="background:${C[d.id]}">${d.chip||"D"+d.n}</span><span><b class="num">${d.date}（${d.dow}）</b><small>${d.short}</small></span></button>`).join("");
+  buildCUM();
+  document.querySelectorAll("#planpick [data-plan]").forEach(b=>b.onclick=()=>{PLAN=b.dataset.plan;renderLists();history.replaceState(null,"","#plan"+PLAN);requestAnimationFrame(drawHome);});
+  ["daykey","daycards","tl"].forEach(id=>bind(document.getElementById(id)));
+  const g=document.querySelector('.cta [data-go]');if(g){g.dataset.go=PD()[0].id;g.textContent=`從 ${PD()[0].chip||"D"+PD()[0].n} 開始看`;}
+}
 const panel=(h,body,cls="",tag="")=>`<section class="panel ${cls}"><h3>${h}${tag?`<span class="tagi">${tag}</span>`:""}</h3>${body}</section>`;
 const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 let cur="d1",view="home";
 function renderDay(){
-  const i=DAYS.findIndex(d=>d.id===cur),d=DAYS[i],pv=DAYS[i-1],nx=DAYS[i+1];
+  const L_=PD(),i=L_.findIndex(d=>d.id===cur),d=L_[i],pv=L_[i-1],nx=L_[i+1];
   const stats=`<dl class="stats num">${d.stats.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${SEG[d.id]?`<p class="dtot num"><span>GPX 全日</span>${SEG[d.id].tot.replace(/｜/g,"<i>｜</i>")}</p>`:""}`;
   const sg=(SEG[d.id]||{}).segs||[];
   const times=`<ol class="times">${d.tl.map((r,i)=>{const [t,name,alt,min,vid,rem,peak]=r;
@@ -2031,21 +2051,24 @@ function show(v){view=v;["home","day","prep"].forEach(n=>document.getElementById
     if(on)tl.scrollTo({left:n.offsetLeft-tl.clientWidth/2+n.clientWidth/2,behavior:"smooth"});});
   if(v==="home")requestAnimationFrame(drawHome);}
 function go(id){if(id==="home"||id==="prep"){history.replaceState(null,"","#"+id);show(id);window.scrollTo({top:0});return;}
-  if(!DAYS.some(d=>d.id===id))return;cur=id;history.replaceState(null,"","#"+id);show("day");renderDay();window.scrollTo({top:0,behavior:"smooth"});}
+  const dd=DAYS.find(d=>d.id===id);if(!dd)return;if(dd.plan!==PLAN){PLAN=dd.plan;renderLists();}cur=id;history.replaceState(null,"","#"+id);show("day");renderDay();window.scrollTo({top:0,behavior:"smooth"});}
 function bind(root){root.querySelectorAll("[data-go]").forEach(b=>{if(b.dataset.go)b.onclick=()=>go(b.dataset.go);});
   root.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));}
 bind(document);
-document.addEventListener("keydown",e=>{if(view!=="day")return;const i=DAYS.findIndex(d=>d.id===cur);
-  if(e.key==="ArrowRight"&&DAYS[i+1])go(DAYS[i+1].id);if(e.key==="ArrowLeft"&&DAYS[i-1])go(DAYS[i-1].id);});
+document.addEventListener("keydown",e=>{if(view!=="day")return;const L_=PD(),i=L_.findIndex(d=>d.id===cur);
+  if(e.key==="ArrowRight"&&L_[i+1])go(L_[i+1].id);if(e.key==="ArrowLeft"&&L_[i-1])go(L_[i-1].id);});
 let sx=null,sy=null;const dv=document.getElementById("v-day");
 dv.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
 dv.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
-  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const i=DAYS.findIndex(d=>d.id===cur),t=DAYS[i+(dx<0?1:-1)];if(t)go(t.id);}});
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const L_=PD(),i=L_.findIndex(d=>d.id===cur),t=L_[i+(dx<0?1:-1)];if(t)go(t.id);}});
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==="home")drawHome();
   if(view==="day"){const d=DAYS.find(x=>x.id===cur);if(d.trk)drawProfile(document.getElementById("dayprof"),d);}},150);});
 function route(){const h=(location.hash||"#home").slice(1);
-  if(DAYS.some(d=>d.id===h)){cur=h;show("day");renderDay();}else show(h==="prep"?"prep":"home");}
+  const dd=DAYS.find(d=>d.id===h);if(dd){if(dd.plan!==PLAN){PLAN=dd.plan;renderLists();}cur=h;show("day");renderDay();return;}
+  if(h==="planA"||h==="planB"){PLAN=h.slice(-1);renderLists();show("home");return;}
+  show(h==="prep"?"prep":"home");}
 window.addEventListener("hashchange",route);
+renderLists();
 route();
 </script>
 
