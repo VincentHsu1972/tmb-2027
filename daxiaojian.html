@@ -15,21 +15,21 @@
 <style>
 /* 沿用新康橫斷手冊的版面：sticky 日期軸＋總覽／一天一頁／行前三種視圖 */
 :root{
-  --bg:#EDF0EA; --card:#FBFCF8; --ink:#1B2E27; --muted:#5F6F66; --line:#D3DCD1;
-  --moss:#2F6B4F; --sun:#C2802B; --alert:#A6432C; --mist:#E3E9E0;
-  --friend:#FBF6EC; --verify:#F4F6FA; --verifyline:#6E86A6; --stay:#F4F6F1; --onchip:#FFFFFF; --bar:rgba(237,240,234,.96);
+  --bg:#F3F0E7; --card:#FAF8F2; --ink:#2B2924; --muted:#7B746A; --line:#E3DDD0;
+  --moss:#4E6B55; --sun:#A8814C; --alert:#9C5B46; --mist:#EAE5D8;
+  --friend:#F6F1E3; --verify:#F0F0EA; --verifyline:#9B9280; --stay:#F1F0E7; --onchip:#FAF8F2; --bar:rgba(243,240,231,.94);
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141C18; --card:#1C2621; --ink:#E4ECE6; --muted:#9AAAA1; --line:#2E3B34; --moss:#6FB08C; --sun:#D9A15A; --alert:#E07C62; --mist:#26332C;
-  --friend:#2A251B; --verify:#1D2430; --verifyline:#8BA3C4; --stay:#1F2A24; --onchip:#FFFFFF; --bar:rgba(20,28,24,.96); color-scheme:dark}}
+  --bg:#1A1815; --card:#23201B; --ink:#E9E4D9; --muted:#9D968A; --line:#342F27; --moss:#8CA891; --sun:#C8A169; --alert:#C78B73; --mist:#2B2720;
+  --friend:#262118; --verify:#211F1B; --verifyline:#8B8375; --stay:#222019; --onchip:#1A1815; --bar:rgba(26,24,21,.94); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141C18; --card:#1C2621; --ink:#E4ECE6; --muted:#9AAAA1; --line:#2E3B34; --moss:#6FB08C; --sun:#D9A15A; --alert:#E07C62; --mist:#26332C;
-  --friend:#2A251B; --verify:#1D2430; --verifyline:#8BA3C4; --stay:#1F2A24; --onchip:#FFFFFF; --bar:rgba(20,28,24,.96); color-scheme:dark}
+  --bg:#1A1815; --card:#23201B; --ink:#E9E4D9; --muted:#9D968A; --line:#342F27; --moss:#8CA891; --sun:#C8A169; --alert:#C78B73; --mist:#2B2720;
+  --friend:#262118; --verify:#211F1B; --verifyline:#8B8375; --stay:#222019; --onchip:#1A1815; --bar:rgba(26,24,21,.94); color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.88;letter-spacing:.012em;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bar)}
 button{font:inherit;color:inherit}
 a{color:var(--moss);text-underline-offset:3px}
@@ -40,35 +40,35 @@ a{color:var(--moss);text-underline-offset:3px}
 
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:0 auto;height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-family:var(--serif);font-weight:900;font-size:1.05rem;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap}
-.brand i{display:inline-block;width:10px;height:10px;background:var(--sun);transform:rotate(45deg);margin-right:8px}
-.views{display:flex;gap:4px}
-.views button{border:0;background:none;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap}
-.views button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.02rem;letter-spacing:.06em;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap}
+.brand i{display:inline-block;width:8px;height:8px;background:var(--sun);transform:rotate(45deg);margin-right:9px}
+.views{display:flex;gap:2px}
+.views button{border:0;background:none;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:400;font-family:var(--serif);letter-spacing:.06em;white-space:nowrap}
+.views button[aria-current="true"]{background:none;color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
 .tl{max-width:1240px;margin:0 auto;display:flex;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
 .tl::-webkit-scrollbar{display:none}
 .node{flex:1 0 110px;min-width:110px;border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:10px;text-align:left;color:var(--muted)}
 .node b{display:block;font-size:.85rem;color:var(--ink);line-height:1.2}
 .node small{display:block;font-size:.74rem;line-height:1.25}
 .node[aria-current="true"]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.chip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--moss);color:var(--onchip);font-family:var(--serif);font-weight:900;font-size:.78rem;flex:0 0 auto}
-.chip.lg{width:52px;height:52px;border-radius:14px;font-size:1.1rem}
+.chip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--moss);color:var(--onchip);font-family:var(--serif);font-weight:700;font-size:.78rem;flex:0 0 auto}
+.chip.lg{width:50px;height:50px;border-radius:50%;font-size:1.1rem}
 
 .view{display:none;max-width:1240px;margin:0 auto;padding-block:22px 46px}
 .view.on{display:block}
-h1,h2,h3{font-family:var(--serif);text-wrap:balance}
-.kicker{margin:0;color:var(--moss);font-weight:800;letter-spacing:.04em}
-.sub{color:var(--muted);margin:0 0 16px;max-width:46em}
+h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance;letter-spacing:.02em}
+.kicker{margin:0;color:var(--muted);font-weight:400;font-family:var(--serif);letter-spacing:.14em;font-size:.88rem}
+.sub{color:var(--muted);margin:0 0 16px;max-width:42em;font-family:var(--serif)}
 
-.hero h1{font-weight:900;font-size:clamp(2.2rem,5.2vw,4.2rem);line-height:1.14;margin:6px 0 12px}
+.hero h1{font-weight:700;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.22;margin:10px 0 14px}
 .hero .meta{margin:0;font-size:1.06rem}
-.alertbox{margin:18px 0 4px;background:var(--friend);border:1px solid var(--line);border-left:5px solid var(--alert);border-radius:12px;padding:12px 16px;max-width:60em}
-.alertbox b{color:var(--alert)}
+.alertbox{margin:22px 0 4px;background:var(--friend);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:52em;font-family:var(--serif)}
+.alertbox b{color:var(--ink);font-weight:700}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 6px}
-.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .kpi b{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.3}
 .kpi small{display:block;color:var(--muted);font-size:.82rem}
-.profcard{margin:18px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px;overflow-x:auto}
+.profcard{margin:22px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 8px;overflow-x:auto}
 .profcard>svg,.mini>svg{width:100%;display:block}
 .daykey{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;margin:8px 2px 2px}
 .daykey button{display:grid;grid-template-columns:14px auto 1fr;align-items:center;gap:8px;border:0;background:none;text-align:left;padding:4px 6px;border-radius:8px;cursor:pointer}
@@ -78,68 +78,72 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 .daykey b{font-size:.86rem;white-space:nowrap}
 .daykey span{font-size:.84rem;color:var(--muted);line-height:1.35}
 .note{font-size:.8rem;color:var(--muted);margin:6px 2px 0}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-.three article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 18px}
-.three small{display:block;font-size:.76rem;font-weight:800;letter-spacing:.08em;color:var(--moss)}
-.three strong{display:block;font-family:var(--serif);font-size:1.16rem;margin:6px 0}
-.three p{margin:0;color:var(--muted);font-size:.93rem}
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.dcard{border:1px solid var(--line);border-top:4px solid var(--c);background:var(--card);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
-.dcard:hover{border-color:var(--sun)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.three article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.three small{display:flex;align-items:center;gap:7px;font-size:.78rem;letter-spacing:.14em;color:var(--muted)}
+.three small:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.three strong{display:block;font-family:var(--serif);font-weight:700;font-size:1.1rem;margin:8px 0 4px}
+.three p{margin:0;color:var(--muted);font-size:.92rem}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.dcard{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:16px 18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.dcard:hover{border-color:var(--muted)}
 .dcard .hd{display:flex;align-items:center;gap:9px}
 .dcard .hd b{font-family:var(--serif)}
-.dcard .rt{font-family:var(--serif);font-weight:900;font-size:1.1rem;line-height:1.35}
+.dcard .rt{font-family:var(--serif);font-weight:700;font-size:1.1rem;line-height:1.35}
 .dcard .st{font-size:.88rem;color:var(--muted)}
 .dcard .stay{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink)}
+.btn{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 22px;font-weight:400;font-family:var(--serif);letter-spacing:.06em;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{background:none;border-color:var(--muted);color:var(--ink)}
 
 .dtop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
 .dtop>div{min-width:0}
-.banner{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;
+.banner{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;
   display:flex;align-items:flex-end;background:linear-gradient(150deg,var(--c),#1B2E27);color:#fff}
 .banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .banner .cap{position:relative;width:100%;padding:54px 18px 14px;text-align:left;
   background:linear-gradient(to top,rgba(10,17,14,.95) 0%,rgba(10,17,14,.84) 30%,rgba(10,17,14,.45) 62%,rgba(10,17,14,0) 100%)}
 .banner .cap:before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--c);margin:0 0 9px}
-.banner b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.1rem,2.1vw,1.42rem);line-height:1.3}
+.banner b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(1.1rem,2.1vw,1.42rem);line-height:1.3}
 .banner span{display:block;margin-top:5px;font-size:.82rem;opacity:.88}
-.banner .big{font-family:var(--serif);font-weight:900;font-size:1.95rem;line-height:1;margin-top:7px;color:#F6E9CC}
+.banner .big{font-family:var(--serif);font-weight:700;font-size:1.95rem;line-height:1;margin-top:7px;color:#F6E9CC}
 .dhead{display:flex;align-items:center;gap:14px;margin:4px 0 4px}
 .dhead .when{margin:0;color:var(--muted);font-weight:700}
-.dhead h2{margin:0;font-weight:900;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.25}
+.dhead h2{margin:0;font-weight:700;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.25}
 .lead{font-size:1.04rem;margin:6px 0 0;max-width:40em}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 22px;padding:12px 0;margin:14px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats dt{font-size:.78rem;color:var(--muted)}
 .stats dd{margin:0;font-weight:700;font-size:1.02rem}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
 .stack{display:grid;gap:16px;min-width:0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}
-.panel h3{margin:0 0 8px;font-size:1.06rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.panel h3 .tagi{font-family:var(--sans);font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--mist);color:var(--muted)}
-.panel ul{margin:0;padding-left:1.15em}
-.panel li{margin:6px 0}
-.panel.friend{border-left:5px solid var(--sun);background:var(--friend)}
-.panel.verify{border-left:5px solid var(--verifyline);background:var(--verify)}
-.panel.check{border-left:5px solid var(--moss)}
-.panel.gate{border-left:5px solid var(--alert)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;min-width:0}
+.panel h3{margin:0 0 10px;font-size:1.04rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel h3 .tagi{font-family:var(--sans);font-size:.72rem;font-weight:400;letter-spacing:.1em;padding:0;background:none;color:var(--muted)}
+.panel h3 .tagi:before{content:"／";margin-right:8px;opacity:.5}
+.panel ul{margin:0;padding-left:1.1em}
+.panel li{margin:7px 0}
+.panel.friend{background:var(--friend)}
+.panel.verify{background:var(--verify)}
+.panel.gate h3,.panel.gate h2{color:var(--alert)}
 .panel.stay{background:var(--stay)}
 .src{font-size:.8rem;margin-left:6px;white-space:nowrap}
 .times{list-style:none;margin:4px 0 0;padding:0;position:relative}
 .times:before{content:"";position:absolute;left:78px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .times li{display:grid;grid-template-columns:70px 18px minmax(0,1fr);gap:9px;padding:5px 0}
-.times time{color:var(--moss);font-weight:800;font-size:.9rem}
+.times time{color:var(--moss);font-weight:600;font-size:.9rem}
 .times .mk{width:12px;height:12px;border:2px solid var(--moss);border-radius:50%;background:var(--card);margin:6px 3px;z-index:1}
 .times .mk.peak{background:var(--sun);border-color:var(--ink)}
 .times b{display:block;line-height:1.4}
 .times .alt{font-weight:700}
 .times .segs{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 0}
-.times .segs span{font-size:.74rem;background:var(--mist);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.times .segs span{font-size:.75rem;background:none;border-radius:0;padding:0 11px 0 0;color:var(--muted);position:relative}
+.times .segs span+span:before{content:"";position:absolute;left:-7px;top:.42em;width:3px;height:3px;border-radius:50%;background:var(--line)}
 .times .rem{display:block;font-size:.84rem;color:var(--muted);margin:3px 0 0}
 .mini text{font-family:var(--sans)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.pager button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;cursor:pointer;text-align:left;max-width:48%}
+.pager button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;text-align:left;max-width:48%}
 .pager button[disabled]{visibility:hidden}
 .pager small{display:block;color:var(--muted);font-size:.76rem}
 .pager .next{text-align:right}
@@ -147,8 +151,8 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .panel h2{margin:0 0 8px;font-size:1.3rem}
-.date{color:var(--moss);font-weight:800;white-space:nowrap}
-.warn{color:var(--alert);font-weight:800}
+.date{color:var(--moss);font-weight:600;white-space:nowrap}
+.warn{color:var(--alert);font-weight:600}
 .checklist{list-style:none;padding:0!important}
 .checklist li{padding-left:26px;position:relative}
 .checklist li:before{content:"□";position:absolute;left:0;color:var(--moss);font-size:1.15rem}
@@ -176,14 +180,23 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
   .node{flex:0 0 auto;min-width:0}
   .node small{display:none}
 }
-.kv{margin:0 0 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#9F8669}
+.kv{margin:0 0 22px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#9F8669}
 .kv img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
 .hero .sword{color:var(--sun)}
 .hero .red{color:var(--alert)}
-.tagline{margin:0 0 10px;font-family:var(--serif);font-weight:700;font-size:1.12rem;color:var(--muted)}
+.tagline{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:1.04rem;color:var(--muted);letter-spacing:.05em}
 .times .segs span.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .dtot{margin:-2px 0 4px;font-weight:700;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .dtot span{font-size:.78rem;color:var(--muted);font-weight:400}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#111;--muted:#444;--line:#bbb;--friend:#fff;--verify:#fff;--stay:#fff}
+  .top,.cta,.pager,.views,body::before{display:none!important}
+  .view{display:block!important;max-width:none;padding:0}
+  .panel,.profcard,.kpi div,.three article,.dcard{break-inside:avoid;border-radius:0}
+  .banner,.kv{break-inside:avoid}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:.7rem;color:#666;word-break:break-all}
+  .src:after{content:none!important}
+}
 .dtot i{font-style:normal;color:var(--line)}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -211,15 +224,11 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
       <h1>人不犯我，<br>我不犯<span class="sword">劍</span>！</h1>
       <p class="tagline">天梯陡上・小劍長征・大劍日出——這一趟，只給敢犯劍的人！</p>
       <p class="meta"><b class="num">2027/4/28 集合，4/29–5/1 三天兩夜｜仁壽橋進出・油婆蘭山屋兩晚</b></p>
-      <p class="sub" style="margin-top:10px">D1 從仁壽橋走林道接防火巷「天梯」上油婆蘭山屋；D2 輕裝來回佳陽山、小劍山；D3 摸黑上大劍山看日出，回山屋後重裝下山。時刻以上河 1.0 純步程為準，每段並列 2026/8 實走 GPX 的時間與里程，注意事項參考山銘誌大小劍影片。</p>
+      <p class="sub" style="margin-top:10px">D1 天梯重裝上油婆蘭山屋，D2 輕裝來回佳陽、小劍，D3 大劍看日出後下山。左欄時刻為上河 1.0 純步程，每段並列 2026/8 實走 GPX。</p>
     </div>
 
     <div class="alertbox">
-      <b>4 月底的高山。</b>大劍山 3,594 m，清晨仍可能結霜、強風低溫；山頂停留時間依天氣縮短。日出約 05:15、日落約 18:30，比原本 3 月底的版本日出早 29 分、日落晚 15 分，白晝多 44 分鐘。午後雷陣雨風險仍比夏季低，梅雨季一般要到 5 月中才開始。出發時間沿用「以日照安排」的原則，全部比 3 月底版提前 30 分：D1 04:30 起登、D2 03:00、D3 02:30 配合大劍日出。
-    </div>
-
-    <div class="alertbox">
-      <b>4/30 是勞動節補假，4/30–5/2 三天連假。</b>好處是只要請 4/28 下午和 4/29 兩天假；代價是兩晚都落在連假內，油婆蘭山屋與營地會比平日滿，入園名額也更競爭。入園與入山證務必在開放申請首日送出，並先確認山屋／營地容量和環山部落的停車狀況。
+      <b>四月底的高山。</b>日出約 05:15、日落約 18:30，出發時間全數比三月底版提前 30 分；清晨仍可能結霜，稜線背陽面要留意薄冰。4/30 起三天連假，山屋與營地會滿，帳篷與睡墊當標配帶。
     </div>
 
     <div class="kpi" id="kpi"></div>
@@ -236,9 +245,9 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
     </div>
 
     <div class="three">
-      <article style="--c:#A6432C"><small>水</small><strong>樂山橋之後沒有活水</strong><p>樂山橋是最後的活水；獵寮營地、油婆蘭山屋有儲水桶，推論池、油婆蘭池是黑水塘。濾水器必帶。</p></article>
-      <article style="--c:#C2802B"><small>植被</small><strong>箭竹會讓人全身濕透</strong><p>推論山 6.6K 之後和往小劍的稜線箭竹極密，有露水或前一天下過雨，晴天也要穿雨褲和防水外套。</p></article>
-      <article style="--c:#2F6B4F"><small>體力分配</small><strong>天梯、小劍、長下坡</strong><p>D1 天梯單日爬升約 1,700 m；D2 小劍來回上河 12 時 25 分，GPX 實走 14.5 小時；D3 大劍加下山共 19.5 km。</p></article>
+      <article style="--c:#9C5B46"><small>水</small><strong>樂山橋之後沒有活水</strong><p>之後只有儲水桶與黑水塘，濾水器必帶。四月底是枯水期尾聲，山屋水桶可能見底。</p></article>
+      <article style="--c:#A8814C"><small>植被</small><strong>箭竹會讓人全身濕透</strong><p>推論山 6.6K 之後與往小劍的稜線箭竹極密，晴天也要穿雨褲與防水外套。</p></article>
+      <article style="--c:#4E6B55"><small>體力</small><strong>天梯、小劍、長下坡</strong><p>D1 重裝累積爬升 1,990 m；D2 實走 14 時 31 分；D3 累積下降 2,440 m。</p></article>
     </div>
 
     <h2 style="margin:34px 0 4px;font-size:1.5rem">四天，一天一頁</h2>
@@ -255,23 +264,23 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 
   <section class="view gut" id="v-prep">
     <div class="hero"><p class="kicker">Before the trail</p><h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">行前與接駁</h1></div>
-    <p class="sub">下面依時間排列要先確認的事、水源、裝備和撤退方式。</p>
+    <p class="sub">依時間排列要先確認的事、水源、裝備與撤退方式。</p>
 
     <div class="two">
       <div class="panel gate">
-        <h2>一定要先確認的事</h2>
+        <h2>先確認的事</h2>
         <ul>
-          <li><b>入山證</b>　在仁壽橋檢查哨繳交，身分證隨身。申請方式與時程以申請系統公告為準。</li>
-          <li><b>車只開到仁壽橋</b>　賈斯丁自駕，車停仁壽橋三天。影片提醒：仁壽橋之後的林道窄、有倒木和邊坡崩塌，一般車輛不要硬開進去，迴車會車都危險。</li>
-          <li><b>油婆蘭山屋或營地</b>　人多時可能要紮營，帳篷依隊伍安排帶上。這次兩晚都在 4/30–5/2 連假內，床位要先確認。</li>
-          <li><b>林道與步道現況</b>　出發前一週查林道、山屋水況與最新路況回報。</li>
+          <li><b>入山證</b>　仁壽橋檢查哨繳交，身分證隨身。</li>
+          <li><b>車只開到仁壽橋</b>　橋頭腹地小、僅容數輛；連假若無車位，改停環清宮並預約在地接駁。仁壽橋之後林道窄又有崩塌，不要硬開。</li>
+          <li><b>油婆蘭山屋或營地</b>　山屋 15 人、營地 25 人，無人駐點。第二晚（4/30）落在連假內，帳篷與睡墊視為標配，不當作備案。</li>
+          <li><b>林道與水況</b>　出發前一週查最新路況與山屋水桶回報。</li>
         </ul>
       </div>
       <div class="panel check">
         <h2>時程</h2>
         <ul class="checklist">
-          <li><span class="date">開放申請首日</span>　送出入園與入山證；連假名額競爭，不要等。</li>
-          <li><span class="date">出發前一個月</span>　確認環境宮住宿、賈斯丁自駕路線與仁壽橋停車。</li>
+          <li><span class="date">開放申請首日</span>　送出入園與入山證。雪霸受理期程以申請系統當日公告為準，不要自行推算。</li>
+          <li><span class="date">出發前一個月</span>　確認環清宮住宿、自駕路線與仁壽橋停車備案。</li>
           <li><span class="date">出發前 3 天</span>　Windy（ECMWF）＋氣象署山區預報看 48–72 小時，決定照走或延期。</li>
           <li><span class="date">4/28 15:00</span>　羅東車站集合上車。</li>
           <li><span class="date">4/28 19:45</span>　行前會議：起登時間、撤退點、水源、天氣。</li>
@@ -287,7 +296,7 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
             <tr><td>推論池</td><td>黑水塘</td><td>推論山續行約 150 m 左側；過濾煮沸</td></tr>
             <tr><td>油婆蘭山屋</td><td>儲水桶</td><td>D1–D2 的主要水源</td></tr>
             <tr><td>油婆蘭池</td><td>黑水塘</td><td>備用；過濾煮沸</td></tr>
-            <tr><td>大劍鞍部水源</td><td>水源岔路下切</td><td>上河來回約 60 分，D3 通常不取</td></tr>
+            <tr><td>大劍鞍部水源</td><td>下切活水</td><td>來回約 60 分。枯水期山屋無水時的備援，D3 通常不取</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -300,25 +309,36 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
           <li><b>濾水器</b>　樂山橋之後都是儲水桶或黑水塘。</li>
           <li><b>保暖與防風</b>　大劍山頂風大、低溫。</li>
           <li><b>登山杖</b>　D3 天梯長下坡；鞋帶綁緊，避免黑指甲和水泡。</li>
+          <li><b>帳篷與睡墊</b>　連假山屋大機率客滿，視為標配。</li>
         </ul>
       </div>
       <div class="panel">
         <h2>數據怎麼讀</h2>
         <ul>
-          <li><b>距離與爬升／下降</b>取自 GPX：每段從上一個在 GPX 上定得到位置的節點算起；高度先平滑再累計（手機 GPS 高度），累積爬升下降可能有 ±10% 的誤差。上河圖沒有這些數字。</li>
-          <li>左欄時刻<b>以上河大小劍步程示意圖 1.0 倍純步程為準</b>，從每天出發時間連續累加，不含休息。</li>
-          <li>仁壽橋到松茂水文站，上河標的是車程 10 分；接駁只到仁壽橋，本手冊用行程表的林道步行約 65 分計算。</li>
-          <li>對照用的 <b>GPX 是 2026/8/12–14 的大小劍三天實走紀錄</b>（含休息，總長 49.0 km）；里程與高度剖面取自這份 GPX。</li>
-          <li>D0 交通沿用行程表。行程表原本是夏季版，為了避開午後雷陣雨很早出發；3 月底改以日出日落安排，時間閘門也跟著順延。</li>
+          <li>左欄時刻為<b>上河 1.0 倍純步程</b>，自每日出發時間連續累加，不含休息；距離與升降取自 <b>2026/8/12–14 實走 GPX</b>（含休息，49.0 km），累積升降可能有 ±10% 誤差。</li>
+          <li>仁壽橋到松茂水文站，上河標的是車程 10 分；本手冊改用林道步行約 65 分計算。</li>
+          <li><b>待核對</b>　有山友指出數段上河步程與原圖有出入，其中 D3 大劍去程可能誤用重裝時間（輕裝 2 時 5 分 / 重裝 3 時 15 分）。出發前請拿上河原圖逐段對一次，並確認獵寮營地與 2,082 稜線是否為同一節點。</li>
         </ul>
       </div>
       <div class="panel">
         <h2>撤退判斷</h2>
         <ul>
-          <li><b>D1</b>　14:00 還沒到推論山，就退回獵寮營地（有儲水桶）紮營。</li>
-          <li><b>D2</b>　07:30 還沒到佳陽山要檢討；10:20 還沒到小劍山就折返；14:00 最晚離開佳陽山；18:00 前全員回到山屋。</li>
+          <li><b>D1</b>　09:30 未到獵寮營地即檢討隊況，就地紮營比爬到半途再退回省力。13:30 未到推論山，就近在推論池紮營（需帳篷與濾水器），不要重裝倒退天梯。</li>
+          <li><b>D2</b>　07:00 未到佳陽山重新評估是否放棄小劍；09:50 未到小劍山一律折返，不為登頂延後；13:30 離開佳陽山；17:30 全員回山屋。</li>
           <li><b>D3</b>　強風、白牆或結冰就不上大劍山，直接收拾下山。</li>
+          <li><b>備案</b>　只取佳陽、不取小劍是可接受的結果，優先於一再提前摸黑出發。</li>
         </ul>
+      </div>
+      <div class="panel gate">
+        <h2>緊急聯絡</h2>
+        <ul>
+          <li><b>報案</b>　119 / 112（手機無訊號時可撥 112）</li>
+          <li><b>雪霸武陵管理站</b>　(04) 2590-1316</li>
+          <li><b>保七第五大隊武陵小隊</b>　(04) 2590-1117</li>
+          <li><b>臺中市消防局梨山分隊</b>　(04) 2598-9014</li>
+          <li><b>梨山衛生所</b>　(04) 2598-9540</li>
+        </ul>
+        <p class="note">出發前把留守人電話與每日回報時間寫在這裡。</p>
       </div>
     </div>
 
@@ -348,28 +368,28 @@ const SRCLIST=[
 const TRK={"d1":[[0.0,1471],[0.2,1476],[0.4,1488],[0.6,1501],[0.8,1536],[1.0,1552],[1.2,1566],[1.4,1575],[1.6,1584],[1.8,1594],[2.01,1591],[2.2,1583],[2.41,1585],[2.6,1586],[2.8,1607],[3.01,1560],[3.2,1551],[3.4,1534],[3.6,1528],[3.8,1524],[4.01,1516],[4.2,1520],[4.4,1531],[4.6,1548],[4.8,1546],[5.0,1558],[5.2,1565],[5.4,1567],[5.6,1576],[5.8,1627],[6.0,1690],[6.2,1761],[6.4,1834],[6.6,1891],[6.8,1939],[7.0,2004],[7.2,2060],[7.4,2067],[7.6,2079],[7.8,2067],[8.0,2077],[8.2,2135],[8.4,2180],[8.6,2206],[8.8,2243],[9.0,2275],[9.2,2314],[9.4,2323],[9.6,2369],[9.8,2370],[10.0,2393],[10.2,2423],[10.4,2456],[10.6,2471],[10.8,2494],[11.0,2526],[11.2,2571],[11.4,2622],[11.6,2664],[11.8,2727],[12.0,2762],[12.2,2791],[12.4,2804],[12.6,2813],[12.8,2827],[13.0,2844],[13.2,2879],[13.4,2928],[13.6,2969],[13.8,3035],[14.0,3090],[14.2,3152],[14.4,3226],[14.6,3270],[14.8,3305],[15.0,3265],[15.06,3266]],"d2":[[0.0,3299],[0.2,3290],[0.41,3310],[0.6,3285],[0.8,3264],[1.0,3240],[1.2,3269],[1.4,3261],[1.6,3293],[1.8,3248],[2.0,3152],[2.2,3156],[2.4,3115],[2.6,3100],[2.8,3086],[3.0,3119],[3.2,3101],[3.4,3135],[3.6,3197],[3.8,3263],[4.0,3307],[4.2,3222],[4.4,3150],[4.6,3128],[4.8,3145],[5.0,3120],[5.2,3091],[5.4,3079],[5.6,3098],[5.8,3150],[6.0,3183],[6.2,3197],[6.4,3204],[6.6,3215],[6.8,3207],[7.0,3223],[7.2,3264],[7.4,3219],[7.6,3208],[7.8,3219],[8.0,3208],[8.2,3206],[8.4,3159],[8.6,3125],[8.8,3093],[9.0,3089],[9.2,3105],[9.4,3114],[9.6,3147],[9.8,3115],[10.0,3162],[10.2,3236],[10.4,3312],[10.6,3251],[10.8,3182],[11.0,3126],[11.2,3091],[11.4,3116],[11.6,3081],[11.8,3110],[12.0,3131],[12.2,3169],[12.4,3143],[12.6,3219],[12.8,3284],[13.0,3268],[13.2,3282],[13.4,3251],[13.6,3264],[13.8,3306],[14.0,3308],[14.2,3302],[14.38,3271]],"d3":[[0.0,3269],[0.21,3242],[0.4,3237],[0.6,3221],[0.8,3210],[1.0,3202],[1.2,3246],[1.4,3328],[1.6,3350],[1.8,3384],[2.0,3413],[2.2,3478],[2.4,3535],[2.6,3593],[2.8,3549],[3.0,3478],[3.2,3418],[3.4,3379],[3.6,3342],[3.8,3326],[4.0,3242],[4.21,3196],[4.4,3208],[4.6,3219],[4.81,3233],[5.0,3242],[5.2,3267],[5.4,3292],[5.6,3279],[5.8,3238],[6.0,3165],[6.2,3087],[6.4,3025],[6.6,2953],[6.8,2909],[7.0,2857],[7.2,2834],[7.4,2816],[7.6,2805],[7.8,2773],[8.0,2737],[8.2,2690],[8.4,2616],[8.6,2573],[8.8,2513],[9.0,2482],[9.2,2463],[9.4,2439],[9.6,2405],[9.8,2368],[10.0,2373],[10.2,2341],[10.4,2321],[10.6,2286],[10.81,2243],[11.0,2214],[11.2,2180],[11.4,2134],[11.61,2075],[11.8,2069],[12.0,2080],[12.2,2060],[12.4,2055],[12.6,1992],[12.8,1915],[13.0,1843],[13.2,1775],[13.4,1697],[13.6,1625],[13.8,1577],[14.0,1576],[14.2,1562],[14.4,1566],[14.6,1550],[14.81,1548],[15.0,1541],[15.2,1528],[15.4,1522],[15.61,1523],[15.8,1517],[16.0,1532],[16.21,1542],[16.41,1551],[16.6,1562],[16.8,1597],[17.0,1578],[17.2,1585],[17.4,1583],[17.6,1596],[17.8,1593],[18.0,1585],[18.2,1574],[18.4,1573],[18.6,1559],[18.8,1521],[19.0,1492],[19.2,1489],[19.4,1473],[19.52,1470]]};
 /* tl row: [時刻(上河 1.0 累加), 地點, 標高, 上河分段, GPX 實走, 備註, 山頂?] ; marks: [當日 GPX km, 名稱, 標高標示] */
 const DAYS=[
-{id:"d0",n:0,date:"4/28",dow:"三",short:"交通・環境宮",title:"羅東 → 南山 → 環境宮",
- lead:"下午在羅東車站上賈斯丁的車，經南山部落補給，晚上住環境宮，隔天清晨開到仁壽橋起登。",
- stats:[["集合","15:00 羅東車站"],["交通","賈斯丁自駕"],["住宿","環境宮（通鋪）"],["海拔","約 1,450 m"]],
+{id:"d0",n:0,date:"4/28",dow:"三",short:"交通・環清宮",title:"羅東 → 南山 → 環清宮",
+ lead:"下午在羅東車站上賈斯丁的車，經南山部落補給，晚上住環清宮，隔天清晨開到仁壽橋起登。",
+ stats:[["集合","15:00 羅東車站"],["交通","賈斯丁自駕"],["住宿","環清宮（通鋪）"],["海拔","約 1,450 m"]],
  gate:"19:45 行前會議確認起登時間、撤退點、水源和天氣；天氣不好就在這裡決定延期。",
  tl:[["15:00","羅東車站集合上車",null,null,null,"賈斯丁自駕；清點人數與裝備再上車。"],
      ["15:10","出發，台 7 丙接台 7 甲",null,null,null,"經大同、南山，過思源埡口。"],
      ["16:40","南山部落便利商店",null,null,null,"最後補給、上廁所，17:10 出發。"],
-     ["17:55","抵達環境宮",null,null,null,"整理床位、休息。"],
+     ["17:55","抵達環清宮",null,null,null,"整理床位、休息。"],
      ["18:10","晚餐",null,null,null,"清淡為主，多喝水。"],
      ["19:00","整理 D1 裝備",null,null,null,"水、頭燈、雨具、行動糧。"],
      ["19:45","行前會議",null,null,null,"確認起登、撤退點、水源、天氣。"],
      ["20:30","熄燈睡覺",null,null,null,"隔天 03:30 起床。"]],
- tips:["南山部落之後沒有補給，行動糧、瓦斯、電池在這之前買齊。","睡前把明天的水裝好，起床後只需要吃早餐出發。","羅東到環境宮抓 2 小時 45 分（含補給停留）；台 7 甲思源埡口彎多，天黑後注意視線與落石。"],
+ tips:["南山部落之後沒有補給，行動糧、瓦斯、電池在這之前買齊。","睡前把明天的水裝好，起床後只需要吃早餐出發。","羅東到環清宮抓 2 小時 45 分（含補給停留）；台 7 甲思源埡口彎多，天黑後注意視線與落石。"],
  verify:[["D0 交通與時間依隊伍行程表；2026/12 改為羅東車站上車、賈斯丁自駕。"]],
- stay:["環境宮（通鋪）","海拔約 1,450 m。"],
+ stay:["環清宮（通鋪）","海拔約 1,450 m。"],
  img:"daxiaojian-d0.jpg",imgAlt:"素描：夜裡的通鋪，隊員圍在長桌前就著一盞燈泡看地圖開行前會議，背後是鋪好的睡墊、靠牆的背包與登山杖，窗外是月色下的山稜。",
  big:"1,450 m"},
 
 {id:"d1",n:1,date:"4/29",dow:"四",short:"天梯・油婆蘭",title:"仁壽橋 → 天梯 → 推論山 → 油婆蘭山屋",
- lead:"林道走到防火巷登山口，接著是一路陡上的「天梯」，經獵寮營地、推論山，進箭竹林到油婆蘭山屋。單日爬升約 1,700 m。",
+ lead:"林道走到防火巷登山口，接著是一路陡上的「天梯」，經獵寮營地、推論山，進箭竹林到油婆蘭山屋。累積爬升約 1,990 m（淨高差約 1,810 m）。",
  stats:[["上河 1.0 純步行","9 時 45 分（含林道 65 分）"],["上河時段","04:30–14:15"],["GPX 實走","8/12｜15.1 km｜04:21–14:45"],["住宿","油婆蘭山屋"]],
- gate:"控制點（依 4 月底日照調整，比 3 月底版提前 30 分）：06:30 前到防火巷登山口、09:30 前到獵寮、12:30 前到推論山午餐、16:00 前到山屋。13:30 還沒到推論山，就退回獵寮營地（有儲水桶）紮營。",
+ gate:"控制點（比三月底版提前 30 分）：06:30 防火巷登山口、09:30 獵寮、12:30 推論山午餐、16:00 山屋。09:30 未到獵寮即檢討隊況，就地紮營比爬到半途再退省力；13:30 未到推論山，就近在推論池紮營，不要重裝倒退天梯。",
  tl:[["04:30","仁壽橋（檢查哨）","約 1,460 m",null,"8/12 04:21 起點","繳交入山證。車停仁壽橋，不要往林道裡開。天亮約 04:52。"],
      ["05:35","松茂水文站",null,null,null,"林道步行約 65 分（行程表；上河標車程 10 分）。林道約 3.5K 有高繞，上爬約 60 m 再下切，約 10–15 分。"],
      ["05:50","樂山橋",null,"15 分",null,"活水，最後的穩定水源，裝滿到山屋。"],
@@ -407,7 +427,7 @@ const DAYS=[
  tips:[`佳陽大崩壁、布伕奇寒山附近有拉繩攀岩，下切或攀爬時確認踩點，樹根和岩石受潮很滑。<a class="src" href="${vt(1594)}" target="_blank" rel="noopener">↗ 影片 26:34</a>`,
        `佳陽往小劍途中箭竹、倒木、巨石多，假山頭一個接一個。<a class="src" href="${vt(2040)}" target="_blank" rel="noopener">↗ 影片 34:00</a>`,
        `回程從老伍營地陡上布伕奇寒山時體力已經消耗大半，水和行動糧留一份給這段。<a class="src" href="${vt(2439)}" target="_blank" rel="noopener">↗ 影片 40:39</a>`,
-       "影片隊伍 04:00 出發、約 17:50 回山屋；GPX 隊伍 02:31 出發、17:02 回山屋。實際都要 13.5–14 小時，所以 03:00 出發是下限：照 GPX 配速約 17:30 回到山屋，距日落 18:30 只剩一小時緩衝。"],
+       "影片隊伍 04:00 出發、約 17:50 回山屋；GPX 隊伍 02:31 出發、17:02 回山屋。該筆 GPX 實走為 14 時 31 分。03:00 出發是下限：照同樣配速約 17:30 回山屋，距日落 18:30 只剩一小時。"],
  verify:[["上河：油婆蘭營地→油婆蘭山 10、→布伕奇寒山 60、→老伍營地 50、→佳陽山 80、→小劍山 160；回程 180、60、70、70、5 分。",SRC.sun],
          [`影片：小劍山輕裝來回抓 12–14 小時，建議 03:00–04:00 前出發。<a class="src" href="${vt(1474)}" target="_blank" rel="noopener">↗ 影片 24:34</a>`]],
  stay:["油婆蘭山屋","明天 02:30 出發上大劍山看日出。"],
@@ -415,7 +435,7 @@ const DAYS=[
  big:"3,314 m"},
 
 {id:"d3",n:3,date:"5/1",dow:"六",short:"大劍・下山",title:"大劍山日出 → 重裝下山 → 仁壽橋",
- lead:"摸黑上大劍山看日出，回山屋收拾重裝，沿 D1 原路下天梯、走林道回仁壽橋。全天約 19.5 km，下降超過 2,100 m。",
+ lead:"摸黑上大劍山看日出，回山屋收拾重裝，沿 D1 原路下天梯、走林道回仁壽橋。全天 19.5 km，累積下降約 2,440 m。",
  stats:[["上河 1.0 純步行","10 時 50 分（含林道 65 分）"],["上河時段","02:30–14:20"],["GPX 實走","8/14｜19.5 km｜03:03–14:39"],["終點","仁壽橋"]],
  gate:"強風、白牆或結冰就不上大劍山，直接收拾下山。大劍山 06:30 前一定要下撤；山屋 09:15 前要重裝出發。注意：上河 1.0 配速會在日出後才登頂，想穩穩看到日出要照 GPX 實走配速（山屋到山頂 2 時 18 分），或再提前 30 分出發。",
  tl:[["02:30","油婆蘭山屋","3,270 m",null,"8/14 03:03 出發","輕裝；保暖、防風、頭燈。"],
@@ -431,7 +451,7 @@ const DAYS=[
      ["13:15","松茂水文站",null,"15 分",null,null],
      ["14:20","仁壽橋","約 1,460 m",null,"14:39（19.5 km）","林道步行約 65 分（行程表）。仁壽橋取車返程。"]],
  trk:"d3",marks:[[0,"山屋","3,270"],[2.6,"大劍山","3,594"],[5.2,"山屋",""],[10.35,"獵寮營地",""],[13.88,"防火巷登山口","1,566"],[19.52,"仁壽橋","1,460"]],
- tips:[`從山屋到大劍山實際爬升超過 500 m，稜線風強、氣溫低，登頂前碎石坡與岩壁要保暖防風。<a class="src" href="${vt(3086)}" target="_blank" rel="noopener">↗ 影片 51:26</a>`,
+ tips:[`從山屋到大劍山累積爬升約 390 m，但稜線風強、氣溫低，登頂前碎石坡與岩壁要保暖防風。<a class="src" href="${vt(3086)}" target="_blank" rel="noopener">↗ 影片 51:26</a>`,
        `天梯下坡落差大，腳趾頂鞋頭容易黑指甲或起水泡；下切前鞋帶綁緊，用登山杖緩衝。<a class="src" href="${vt(3665)}" target="_blank" rel="noopener">↗ 影片 1:01:05</a>`,
        "影片隊伍 03:15 出發、05:08 登頂大劍山，07:56 回山屋，08:45 重裝下山，中午前後回到仁壽橋。"],
  verify:[["上河：油婆蘭營地→鞍部水源岔路 30、→大劍山 160；回程 90、35 分。下山：營地→油婆蘭山 10、→推論山 60、→2082 稜線 80、→防火巷登山口 80、→樂山橋 25、→松茂水文站 15 分。",SRC.sun]],
@@ -440,7 +460,7 @@ const DAYS=[
  big:"3,594 m"}
 ];
 DAYS.forEach(d=>{if(d.trk){d.pts=TRK[d.trk];d.len=d.pts[d.pts.length-1][0];}});
-const DAYLINE={d0:"羅東 → 南山 → 環境宮住宿",d1:"仁壽橋 → 天梯 → 推論山 → 油婆蘭山屋｜上河 04:30–14:15",d2:"山屋 ⇄ 佳陽山 ⇄ 小劍山｜上河 03:00–15:25",d3:"大劍山日出 → 下山仁壽橋｜上河 02:30–14:20"};
+const DAYLINE={d0:"羅東 → 南山 → 環清宮住宿",d1:"仁壽橋 → 天梯 → 推論山 → 油婆蘭山屋｜上河 04:30–14:15",d2:"山屋 ⇄ 佳陽山 ⇄ 小劍山｜上河 03:00–15:25",d3:"大劍山日出 → 下山仁壽橋｜上河 02:30–14:20"};
 const SEG={"d1": {"segs": [null, null, null, "自仁壽橋・5.6 km ↑230 ↓120 m", "3.7 km ↑750 ↓20 m", "2.9 km ↑490 ↓0 m", null, "自推論山・2.8 km ↑510 ↓50 m"], "tot": "15.1 km｜↑1,990 m｜↓190 m"}, "d2": {"segs": [null, "0.4 km ↑40 ↓0 m", "1.2 km ↑80 ↓90 m", "1.2 km ↑40 ↓260 m", "1.2 km ↑290 ↓50 m", "3.2 km ↑240 ↓290 m", "3.2 km ↑280 ↓240 m", "1.1 km ↑40 ↓270 m", "1.4 km ↑270 ↓50 m", null, "自布伕奇寒山・1.5 km ↑100 ↓120 m"], "tot": "14.4 km｜↑1,380 m｜↓1,380 m"}, "d3": {"segs": [null, null, "自山屋・2.6 km ↑390 ↓70 m", null, "自大劍山・2.6 km ↑70 ↓400 m", null, "自山屋・2.5 km ↑30 ↓500 m", "2.7 km ↑0 ↓490 m", "3.5 km ↑10 ↓750 m", null, null, "自防火巷登山口・5.6 km ↑130 ↓230 m"], "tot": "19.5 km｜↑650 m｜↓2,440 m"}};
 const NS="http://www.w3.org/2000/svg";
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
