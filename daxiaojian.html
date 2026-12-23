@@ -95,12 +95,17 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 .btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
 
-.dtop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+.dtop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
 .dtop>div{min-width:0}
-.banner{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:230px;height:100%;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(150deg,var(--c),#1B2E27);color:#fff}
-.banner b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.3}
-.banner span{display:block;margin-top:8px;font-size:.9rem;opacity:.85}
-.banner .big{font-family:var(--serif);font-weight:900;font-size:3.2rem;line-height:1;margin-top:14px}
+.banner{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;
+  display:flex;align-items:flex-end;background:linear-gradient(150deg,var(--c),#1B2E27);color:#fff}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.banner .cap{position:relative;width:100%;padding:54px 18px 14px;text-align:left;
+  background:linear-gradient(to top,rgba(10,17,14,.95) 0%,rgba(10,17,14,.84) 30%,rgba(10,17,14,.45) 62%,rgba(10,17,14,0) 100%)}
+.banner .cap:before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--c);margin:0 0 9px}
+.banner b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.1rem,2.1vw,1.42rem);line-height:1.3}
+.banner span{display:block;margin-top:5px;font-size:.82rem;opacity:.88}
+.banner .big{font-family:var(--serif);font-weight:900;font-size:1.95rem;line-height:1;margin-top:7px;color:#F6E9CC}
 .dhead{display:flex;align-items:center;gap:14px;margin:4px 0 4px}
 .dhead .when{margin:0;color:var(--muted);font-weight:700}
 .dhead h2{margin:0;font-weight:900;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.25}
@@ -157,7 +162,8 @@ h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 .foot p{margin:3px 0;max-width:60em}
 
 @media (max-width:1000px){.kpi{grid-template-columns:1fr 1fr}.three,.days{grid-template-columns:1fr}.daykey{grid-template-columns:1fr 1fr}}
-@media (max-width:820px){.dgrid,.two,.dtop{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop .banner{min-height:150px}}
+@media (max-width:820px){.dgrid,.two,.dtop{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dtop .banner{max-width:620px;margin:0 auto;width:100%}}
 @media (max-width:600px){
   .view{padding-block:16px 40px}
   .panel{padding:14px 16px}
@@ -357,6 +363,7 @@ const DAYS=[
  tips:["南山部落之後沒有補給，行動糧、瓦斯、電池在這之前買齊。","睡前把明天的水裝好，起床後只需要吃早餐出發。","羅東到環境宮抓 2 小時 45 分（含補給停留）；台 7 甲思源埡口彎多，天黑後注意視線與落石。"],
  verify:[["D0 交通與時間依隊伍行程表；2026/12 改為羅東車站上車、賈斯丁自駕。"]],
  stay:["環境宮（通鋪）","海拔約 1,450 m。"],
+ img:"daxiaojian-d0.jpg",imgAlt:"素描：夜裡的通鋪，隊員圍在長桌前就著一盞燈泡看地圖開行前會議，背後是鋪好的睡墊、靠牆的背包與登山杖，窗外是月色下的山稜。",
  big:"1,450 m"},
 
 {id:"d1",n:1,date:"4/29",dow:"四",short:"天梯・油婆蘭",title:"仁壽橋 → 天梯 → 推論山 → 油婆蘭山屋",
@@ -378,6 +385,7 @@ const DAYS=[
  verify:[["上河：松茂水文站→樂山橋 15、→防火巷登山口 30、→2082 稜線 170、→推論山 180、→油婆蘭山 120、→油婆蘭營地 5 分；仁壽橋→松茂水文站標為車程 10 分。",SRC.sun],
          [`影片隊伍 08:05 從仁壽橋出發，09:45 到天梯起點，14:38 推論山，約 17:15 到油婆蘭山屋。<a class="src" href="${vt(80)}" target="_blank" rel="noopener">↗ 影片</a>`]],
  stay:["油婆蘭山屋","海拔 3,270 m；有儲水桶，油婆蘭池為黑水塘。明天 03:00 出發，早點睡。"],
+ img:"daxiaojian-d1.jpg",imgAlt:"素描：一列背重裝的隊員散佈在筆直陡上的防火巷「天梯」上，兩側是樹林與芒草，路徑一路沒入坡頂，完全沒有遮蔭。",
  big:"3,270 m"},
 
 {id:"d2",n:2,date:"4/30",dow:"五",short:"佳陽・小劍",title:"油婆蘭山屋 ⇄ 佳陽山 ⇄ 小劍山",
@@ -403,6 +411,7 @@ const DAYS=[
  verify:[["上河：油婆蘭營地→油婆蘭山 10、→布伕奇寒山 60、→老伍營地 50、→佳陽山 80、→小劍山 160；回程 180、60、70、70、5 分。",SRC.sun],
          [`影片：小劍山輕裝來回抓 12–14 小時，建議 03:00–04:00 前出發。<a class="src" href="${vt(1474)}" target="_blank" rel="noopener">↗ 影片 24:34</a>`]],
  stay:["油婆蘭山屋","明天 02:30 出發上大劍山看日出。"],
+ img:"daxiaojian-d2.jpg",imgAlt:"素描：隊員在碎石崩塌地上拉繩攀爬，身旁是及腰的箭竹與倒木，遠方稜線一個假山頭接著一個沒入雲霧。",
  big:"3,314 m"},
 
 {id:"d3",n:3,date:"5/1",dow:"六",short:"大劍・下山",title:"大劍山日出 → 重裝下山 → 仁壽橋",
@@ -427,6 +436,7 @@ const DAYS=[
        "影片隊伍 03:15 出發、05:08 登頂大劍山，07:56 回山屋，08:45 重裝下山，中午前後回到仁壽橋。"],
  verify:[["上河：油婆蘭營地→鞍部水源岔路 30、→大劍山 160；回程 90、35 分。下山：營地→油婆蘭山 10、→推論山 60、→2082 稜線 80、→防火巷登山口 80、→樂山橋 25、→松茂水文站 15 分。",SRC.sun]],
  stay:["返程","仁壽橋取車，賈斯丁自駕回羅東；約定好延誤時的聯絡方式。"],
+ img:"daxiaojian-d3.jpg",imgAlt:"素描：天未亮的碎石稜線上，幾名戴頭燈的隊員向上行進，遠方是層層山稜、雲海與剛破曉的第一道日光。",
  big:"3,594 m"}
 ];
 DAYS.forEach(d=>{if(d.trk){d.pts=TRK[d.trk];d.len=d.pts[d.pts.length-1][0];}});
@@ -545,7 +555,8 @@ function renderDay(){
         <p class="lead">${d.lead}</p>
         ${stats}
       </div>
-      <div class="banner" style="--c:${C[d.id]}"><div><b>${d.title}</b><span>${DAYLINE[d.id]}</span><div class="big num">${d.big}</div></div></div>
+      <div class="banner" style="--c:${C[d.id]}">${d.img?`<img src="${d.img}" alt="${d.imgAlt||""}" loading="lazy" decoding="async">`:""}
+        <div class="cap"><b>${d.title}</b><span>${DAYLINE[d.id]}</span><div class="big num">${d.big}</div></div></div>
     </div>
     <div class="dgrid">
       <div class="stack">
